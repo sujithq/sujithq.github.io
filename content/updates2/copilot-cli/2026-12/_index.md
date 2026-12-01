@@ -1,8 +1,8 @@
 +++
-title = "aks — 2026-08"
+title = "copilot-cli — 2026-12"
 type = "updates2-filter"
 list_by = "category_timeframe"
-update_category = "aks"
-timeframe = "2026-08"
+update_category = "copilot-cli"
+timeframe = "2026-12"
 generated_by = "scripts/sync-updates-from-jsonl.js"
 +++

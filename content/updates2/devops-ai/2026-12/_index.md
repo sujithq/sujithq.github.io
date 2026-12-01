@@ -1,8 +1,8 @@
 +++
-title = "github — 2026-08"
+title = "devops+ai — 2026-12"
 type = "updates2-filter"
 list_by = "category_timeframe"
-update_category = "github"
-timeframe = "2026-08"
+update_category = "devops+ai"
+timeframe = "2026-12"
 generated_by = "scripts/sync-updates-from-jsonl.js"
 +++
