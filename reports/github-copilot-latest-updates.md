@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub Copilot and Copilot-impacting updates.
-post_date: 2026-11-30
+post_date: 2026-12-01
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -641,3 +641,4 @@ completed deprecation is shown.
 | 2026-11-25 | [Copilot code review billing will default to the organization](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization) | Update | If an organization has not selected a billing preference, Copilot code review for members with a Copilot license will start billing the organization by default on December 30, 2026. |
 | 2026-11-30 | [Automation and more in GitHub Copilot for JetBrains](https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/) | Update | GitHub Copilot for JetBrains adds automation, more model options, and expanded change review. The update also improves settings navigation and chat session reliability. |
 | 2026-11-30 | [Claude Opus 4.8 (fast) deprecated on November 30, 2026](https://blog.github.com/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/) | Deprecated | GitHub has deprecated Claude Opus 4.8 (fast) across all Copilot experiences as of November 30, 2026. The deprecation applies to Copilot Chat, inline edits, ask and agent modes, and code completions. |
+| 2026-12-01 | [Targeted organization model rules are closing down](https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/) | Update | GitHub is ending the preview of targeted organization model rules for Copilot Business and Copilot Enterprise on github.com and GHE.com. Support for Copilot targeted model rules ends on January 12. |
