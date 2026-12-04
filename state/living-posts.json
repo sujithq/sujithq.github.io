@@ -24,12 +24,12 @@
       "handled_item_ids": [],
       "handled_issue_numbers": [],
       "page_hashes": {
-        "https://docs.github.com/en/copilot/concepts/models/auto-model-selection": "d31a8e08506bbc106a5b1e82150c8daacc68c8b2f53255051f722827be4f056e",
-        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models": "2e5d743824629b4108b58c63efd64c3c10326d294ef3ff83cfcf222c298bebab",
-        "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing": "af5f431d8211446b5df30813be6797f25338dee3a1cf3d80340579ed74048faa"
+        "https://docs.github.com/en/copilot/concepts/models/auto-model-selection": "1c6c4494d6e57a5e39d878826ea8de32c2d541047c08591db0425cfd65248e16",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models": "cd1989f9017a47bf4dc2da4638cee7eebd587bc85754ffae97465f72e4c884bb",
+        "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing": "01729f2c038b5bab2a88b52c9be5f39c55460645975028f53c972497296bbb5f"
       },
       "verified_versions": {},
-      "last_checked": "2026-10-16"
+      "last_checked": "2026-12-04"
     }
   }
 }
