@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub Copilot and Copilot-impacting updates.
-post_date: 2026-12-01
+post_date: 2026-12-04
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -642,3 +642,6 @@ completed deprecation is shown.
 | 2026-11-30 | [Automation and more in GitHub Copilot for JetBrains](https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/) | Update | GitHub Copilot for JetBrains adds automation, more model options, and expanded change review. The update also improves settings navigation and chat session reliability. |
 | 2026-11-30 | [Claude Opus 4.8 (fast) deprecated on November 30, 2026](https://blog.github.com/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/) | Deprecated | GitHub has deprecated Claude Opus 4.8 (fast) across all Copilot experiences as of November 30, 2026. The deprecation applies to Copilot Chat, inline edits, ask and agent modes, and code completions. |
 | 2026-12-01 | [Targeted organization model rules are closing down](https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/) | Update | GitHub is ending the preview of targeted organization model rules for Copilot Business and Copilot Enterprise on github.com and GHE.com. Support for Copilot targeted model rules ends on January 12. |
+| 2026-12-03 | [Connect Azure DevOps, Trello, Cypress, and more to Copilot](https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/) | Update | GitHub Copilot now supports 17 additional services through GitHub-verified MCP server connectors in public preview. These new connectors expand the set of supported services to more than 30. |
+| 2026-12-03 | [Copilot code review: Dependency vulnerability and license compliance scans](https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/) | Update | Copilot code review can now scan pull requests for dependency vulnerabilities and license compliance issues, flagging risky dependencies before merge. Both features are in public preview and may change. |
+| 2026-12-04 | [GitHub Copilot server-to-server authentication is now generally available](https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/) | Generally available | GitHub Copilot server-to-server authentication is now generally available. It allows services and agents built with the Copilot SDK to use short-lived credentials for authentication. |
