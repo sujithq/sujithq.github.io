@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub-sourced feature updates.
-post_date: 2026-12-04
+post_date: 2026-12-08
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -1379,3 +1379,8 @@ completed deprecation is shown.
 | 2026-12-04 | [Copilot usage metrics API adds user pull request activity](https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/) | Update | GitHub’s Copilot usage metrics API now includes pull request activity in user-level 1-day and 28-day reports for enterprises and organizations. Each user row adds a pull_requests object. |
 | 2026-12-04 | [New GitHub Apps and OAuth apps require expiring user tokens](https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/) | Update | Starting January 5, 2027, newly registered GitHub Apps and OAuth apps will only support expiring user access tokens. Tokens issued before that date are not affected. |
 | 2026-12-04 | [Billing contact email verification is now available](https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/) | Update | GitHub added billing contact email verification for organizations and enterprise accounts. The feature confirms access to billing contact addresses and gives admins visibility into whether those emails are verified. |
+| 2026-12-08 | [New Lightfield detector, fewer Google false positives](https://blog.github.com/changelog/2026-12-08-secret-scanning-adds-lightfield-cuts-google-false-positives-ga/) | Update | GitHub says secret scanning now has broader detection coverage with a new Lightfield detector. It also reduces false positives for Google-related matches. |
+| 2026-12-08 | [Secret scanning for GitHub Actions workflow logs is generally available](https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/) | Generally available | Secret scanning alerts for GitHub Actions workflow logs are now generally available. They detect supported secrets exposed in workflow logs, complementing the masking GitHub Actions already applies. |
+| 2026-12-08 | [Manage custom pattern dry runs via REST API](https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/) | Update | GitHub added REST API support for managing secret scanning custom pattern dry runs. You can now start, monitor, and request cancellation through the API. |
+| 2026-12-08 | [Dependabot alerts now pause on inactive repositories](https://blog.github.com/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/) | Update | GitHub now pauses Dependabot alerts for most repositories that have had no activity in the past year. Existing alerts are archived rather than deleted, and can be restored later. |
+| 2026-12-08 | [Dependabot self-hosted runners will require Docker 23+](https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/) | Update | Starting February 1, 2027, Dependabot on self-hosted runners that use Docker will require Docker Engine 23.0.0 or later. GitHub says this is a requirement for updating Dependabot images on those runners. |
