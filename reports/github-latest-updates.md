@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub-sourced feature updates.
-post_date: 2026-12-10
+post_date: 2026-12-12
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -1392,3 +1392,5 @@ completed deprecation is shown.
 | 2026-12-10 | [Issue artifacts are now generally available](https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/) | Generally available | GitHub issue artifacts are now generally available. They let you attach agent-generated outputs and other context directly to an issue. |
 | 2026-12-10 | [Programmatic tool calling in GitHub Copilot](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/) | Update | GitHub Copilot now supports opt-in programmatic tool calling in Copilot CLI, the Copilot app, Visual Studio Code, and the Copilot SDK. The feature is available in public preview. |
 | 2026-12-10 | [Issue statuses and repository boards preview improvements](https://blog.github.com/changelog/2026-12-10-issue-statuses-and-repository-boards-public-preview-improvements-public-preview/) | Update | GitHub says it has made improvements to the public preview of issue statuses and repository boards based on feedback since launch. The post does not list specific feature changes. |
+| 2026-12-12 | [Improvements to GitHub Copilot usage reporting](https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/) | Update | GitHub fixed Copilot usage reporting so code review is no longer counted as cloud agent activity. Code review session counting was also changed so each review is counted once, which may lower reported cloud agent activity. |
+| 2026-12-12 | [GPT-6.3 Astra in GitHub Copilot](https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/) | Update | GPT-6.3 Astra is now generally available in GitHub Copilot. GitHub says it is intended for agentic coding, long-running tasks, and terminal work. |

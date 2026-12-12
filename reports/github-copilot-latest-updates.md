@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub Copilot and Copilot-impacting updates.
-post_date: 2026-12-10
+post_date: 2026-12-12
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -652,3 +652,5 @@ completed deprecation is shown.
 | 2026-12-10 | [Image generation in GitHub Copilot is generally available](https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/) | Generally available | GitHub Copilot’s image generation feature is now generally available. Users can describe an image in chat and receive a file they can use in their project. |
 | 2026-12-10 | [GitHub Desktop 4.0: Copilot-assisted and per-account commits](https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/) | Update | GitHub Desktop 4.0 adds account-aware commit authorship and Copilot-assisted commit grouping. Each account now uses its own commit identity, and Copilot can split changes into focused commits. |
 | 2026-12-10 | [Programmatic tool calling in GitHub Copilot](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/) | Update | GitHub Copilot now supports opt-in programmatic tool calling in Copilot CLI, the Copilot app, Visual Studio Code, and the Copilot SDK. The feature is available in public preview. |
+| 2026-12-12 | [Improvements to GitHub Copilot usage reporting](https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/) | Update | GitHub fixed Copilot usage reporting so code review is no longer counted as cloud agent activity. Code review session counting was also changed so each review is counted once, which may lower reported cloud agent activity. |
+| 2026-12-12 | [GPT-6.3 Astra in GitHub Copilot](https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/) | Update | GPT-6.3 Astra is now generally available in GitHub Copilot. GitHub says it is intended for agentic coding, long-running tasks, and terminal work. |
