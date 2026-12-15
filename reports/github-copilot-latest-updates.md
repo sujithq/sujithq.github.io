@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub Copilot and Copilot-impacting updates.
-post_date: 2026-12-12
+post_date: 2026-12-15
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -655,3 +655,8 @@ completed deprecation is shown.
 | 2026-12-12 | [Improvements to GitHub Copilot usage reporting](https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/) | Update | GitHub fixed Copilot usage reporting so code review is no longer counted as cloud agent activity. Code review session counting was also changed so each review is counted once, which may lower reported cloud agent activity. |
 | 2026-12-12 | [GPT-6.3 Astra in GitHub Copilot](https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/) | Update | GPT-6.3 Astra is now generally available in GitHub Copilot. GitHub says it is intended for agentic coding, long-running tasks, and terminal work. |
 | 2026-12-12 | [Decision models in GitHub Copilot](https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/) | Update | GitHub Copilot now supports programmatic use of decision models in public preview across the Copilot SDK and all clients. The changelog note says the feature is available via both the SDK and client integrations. |
+| 2026-12-15 | [GitHub Copilot now supports computer use in cloud sessions](https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/) | Update | GitHub Copilot now supports computer use in cloud sessions, allowing it to run, test, and debug applications without local setup. The changelog notes availability for Linux and cloud sessions. |
+| 2026-12-15 | [Agent Merge in the cloud adds review fixes and easier rollout](https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/) | Update | GitHub says Agent Merge is now available in the cloud. It monitors pull requests, fixes blockers that prevent merging, and is intended to speed up pull request merges. |
+| 2026-12-15 | [Copilot Automations: easier sharing and new tools](https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/) | Update | GitHub Copilot Automations now support sharing via link and copying between repositories. They also add support for issue and pull request artifacts and can switch between branches. |
+| 2026-12-15 | [Copilot code review: Max, Adaptive, security scans generally available, new 30% off discount](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/) | Generally available | GitHub says five Copilot Code Review features are now generally available, including Adaptive review effort, Max review effort, and Secret Protection AI Scan. The post also announces a new 30% off discount for automated review-related offerings. |
+| 2026-12-15 | [New ways to build and test with Copilot in the cloud](https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/) | Update | GitHub Copilot agent sessions in cloud sandboxes now support direct interaction with the filesystem, terminal, port forwarding, and Tailscale connectivity. These additions let you inspect and work with cloud-hosted Copilot sessions more directly for building and testing. |
