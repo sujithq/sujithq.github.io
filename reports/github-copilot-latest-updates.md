@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub Copilot and Copilot-impacting updates.
-post_date: 2026-12-15
+post_date: 2026-12-16
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -660,3 +660,6 @@ completed deprecation is shown.
 | 2026-12-15 | [Copilot Automations: easier sharing and new tools](https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/) | Update | GitHub Copilot Automations now support sharing via link and copying between repositories. They also add support for issue and pull request artifacts and can switch between branches. |
 | 2026-12-15 | [Copilot code review: Max, Adaptive, security scans generally available, new 30% off discount](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/) | Generally available | GitHub says five Copilot Code Review features are now generally available, including Adaptive review effort, Max review effort, and Secret Protection AI Scan. The post also announces a new 30% off discount for automated review-related offerings. |
 | 2026-12-15 | [New ways to build and test with Copilot in the cloud](https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/) | Update | GitHub Copilot agent sessions in cloud sandboxes now support direct interaction with the filesystem, terminal, port forwarding, and Tailscale connectivity. These additions let you inspect and work with cloud-hosted Copilot sessions more directly for building and testing. |
+| 2026-12-15 | [Kimi K3.1 Pro is now available in GitHub Copilot](https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/) | Update | Kimi K3.1 Pro is now generally available in GitHub Copilot. GitHub describes it as Moonshot AI’s open-weight model for multi-step coding tasks. |
+| 2026-12-15 | [GitHub Copilot models deprecated on December 14, 2026](https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/) | Deprecated | GitHub deprecated several Copilot models on December 14, 2026 across most Copilot experiences, including Chat, inline edits, ask and agent modes, and code completions. The notice says the affected models include Claude Haiku, but the excerpt does not list the full set. |
+| 2026-12-16 | [On-demand secret scanning expands to VS Code Chat](https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/) | Update | On-demand secret scanning now also covers VS Code Chat Copilot harness sessions. Support already existed for Copilot CLI, the Copilot app, and supported Copilot SDK integrations, and the feature remains opt-in. |
