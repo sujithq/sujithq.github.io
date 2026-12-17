@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub Copilot and Copilot-impacting updates.
-post_date: 2026-12-16
+post_date: 2026-12-17
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -663,3 +663,6 @@ completed deprecation is shown.
 | 2026-12-15 | [Kimi K3.1 Pro is now available in GitHub Copilot](https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/) | Update | Kimi K3.1 Pro is now generally available in GitHub Copilot. GitHub describes it as Moonshot AI’s open-weight model for multi-step coding tasks. |
 | 2026-12-15 | [GitHub Copilot models deprecated on December 14, 2026](https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/) | Deprecated | GitHub deprecated several Copilot models on December 14, 2026 across most Copilot experiences, including Chat, inline edits, ask and agent modes, and code completions. The notice says the affected models include Claude Haiku, but the excerpt does not list the full set. |
 | 2026-12-16 | [On-demand secret scanning expands to VS Code Chat](https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/) | Update | On-demand secret scanning now also covers VS Code Chat Copilot harness sessions. Support already existed for Copilot CLI, the Copilot app, and supported Copilot SDK integrations, and the feature remains opt-in. |
+| 2026-12-16 | [MCP Apps in the GitHub Copilot app](https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/) | Update | GitHub Copilot app now supports interactive Model Context Protocol (MCP) Apps in public preview. The changelog note does not include additional details beyond availability. |
+| 2026-12-16 | [Enterprise teams now support up to 15,000 members](https://blog.github.com/changelog/2026-12-16-enterprise-teams-now-support-up-to-15000-members/) | Update | GitHub Enterprise Cloud now supports enterprise teams with up to 15,000 members, increasing the default limit from 5,000. This lets admins manage access and assign GitHub Copilot seats for larger groups without splitting them across multiple teams. |
+| 2026-12-17 | [GitHub Copilot is now generally available in Xcode](https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/) | Generally available | GitHub Copilot is now generally available in Xcode 27.3, so you can use it in Xcode’s built-in coding assistant without installing a beta version. The integration adds Copilot’s agentic coding capabilities directly in Xcode. |
