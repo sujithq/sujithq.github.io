@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub Copilot and Copilot-impacting updates.
-post_date: 2026-12-17
+post_date: 2026-12-18
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -666,3 +666,6 @@ completed deprecation is shown.
 | 2026-12-16 | [MCP Apps in the GitHub Copilot app](https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/) | Update | GitHub Copilot app now supports interactive Model Context Protocol (MCP) Apps in public preview. The changelog note does not include additional details beyond availability. |
 | 2026-12-16 | [Enterprise teams now support up to 15,000 members](https://blog.github.com/changelog/2026-12-16-enterprise-teams-now-support-up-to-15000-members/) | Update | GitHub Enterprise Cloud now supports enterprise teams with up to 15,000 members, increasing the default limit from 5,000. This lets admins manage access and assign GitHub Copilot seats for larger groups without splitting them across multiple teams. |
 | 2026-12-17 | [GitHub Copilot is now generally available in Xcode](https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/) | Generally available | GitHub Copilot is now generally available in Xcode 27.3, so you can use it in Xcode’s built-in coding assistant without installing a beta version. The integration adds Copilot’s agentic coding capabilities directly in Xcode. |
+| 2026-12-17 | [Customize GitHub Copilot in the cloud with dotfiles](https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/) | Update | GitHub Copilot in the cloud can now load personal skills, custom agents, and custom instructions from your dotfiles repository. These customizations sync across cloud sessions. |
+| 2026-12-18 | [GitHub Copilot app versions now available in the usage metrics API](https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/) | Update | GitHub Copilot usage metrics API now includes the latest Copilot app version recorded for each user in per-user reports. This is a GA update. |
+| 2026-12-18 | [Corrected VS Code agent counts in Copilot usage metrics](https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/) | Update | GitHub fixed a bug in Copilot usage metrics that double-counted agent activity in Visual Studio Code. Actual developer usage did not change; only the reporting/counting was corrected. |
