@@ -2,7 +2,7 @@
 title = 'Choosing a GitHub Copilot AI Model'
 slug = 'which-ai-model-to-use-with-github-copilot'
 date = '2025-04-28 08:00:00+02:00'
-lastmod = '2026-10-16 14:07:00+02:00'
+lastmod = '2026-12-04 15:10:00+01:00'
 draft = false
 tags = ['AI Models', 'GitHub Copilot', 'Development']
 categories = ['AI', 'Development']
@@ -55,9 +55,9 @@ for changes; a human reviews proposed updates before publication.
 <!-- living-post:verified:start -->
 | Source | Scope reviewed | Link | Reviewed on |
 | --- | --- | --- | --- |
-| GitHub Docs | Auto model selection | [Docs](https://docs.github.com/en/copilot/concepts/models/auto-model-selection) | 2026-10-16 |
-| GitHub Docs | Model access | [Docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models) | 2026-10-16 |
-| GitHub Docs | Models and pricing | [Docs](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) | 2026-10-16 |
+| GitHub Docs | Auto model selection | [Docs](https://docs.github.com/en/copilot/concepts/models/auto-model-selection) | 2026-12-04 |
+| GitHub Docs | Model access | [Docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models) | 2026-12-04 |
+| GitHub Docs | Models and pricing | [Docs](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) | 2026-12-04 |
 <!-- living-post:verified:end -->
 
 Does a step no longer match what you see? [Report an outdated step](https://github.com/sujithq/sujithq.github.io/issues/new?template=outdated-post.yml&title=%5Boutdated%5D+which-ai-model-to-use-with-github-copilot&post=https%3A%2F%2Fquintelier.dev%2Fposts%2F2025%2F04%2Fwhich-ai-model-to-use-with-github-copilot%2F).
@@ -173,7 +173,12 @@ only when the improvement is repeatable and worth any additional cost or wait.
 
 ## Check cost and access before committing to a model
 
-Copilot usage and model costs depend on your plan and the model used. Review
+Copilot usage and model costs depend on your plan and the model used. GitHub
+prices each model per token (input, output and cached tokens) and converts the
+total into GitHub AI Credits, where 1 AI credit equals $0.01 USD. Paid plans
+include AI Credits allowances, and usage beyond them is billed at the
+per-token rates. Code completions and next edit suggestions are not billed in
+AI credits. Review
 the current [models and pricing documentation](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
 before adopting a model for frequent or automated work. Pricing and plan
 allowances can change, so avoid relying on a copied table or a multiplier from
@@ -184,6 +189,11 @@ plan, the Copilot client version and your organisation's model policies.
 Organisation and enterprise administrators can control which models members
 may use. See
 [Configuring access to AI models](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models).
+Depending on the surface, you may also add locally hosted or cloud-hosted
+models, for example with bring your own key in Copilot CLI. GitHub also
+documents a locally run MAI Code 1.1 Flash model for Windows users in Copilot
+CLI, the Copilot app and VS Code, provided the machine meets the system
+requirements.
 
 For provider hosting and data-handling information, consult GitHub's
 [model hosting documentation](https://docs.github.com/en/copilot/reference/ai-models/model-hosting)
@@ -209,6 +219,9 @@ the picker.
 
 ## Change log
 
+- 2026-12-04: Updated the cost section for per-token pricing in GitHub AI
+  Credits and added a note on locally hosted and bring-your-own-key models.
+  The sources reviewed mention no change to the Auto tiers or the 10% discount.
 - 2026-10-16: Rewrote the guide as task-based advice and began tracking the
   official documentation for Auto selection, model access and pricing.
 
