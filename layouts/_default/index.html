@@ -3,15 +3,25 @@
 {{ $defaultPageSize := 6 }} <!-- Default number of posts per page -->
 {{ $pageSize := $defaultPageSize }}
 
-<div class="container">
-  <div class="row">
-    <div class="col-lg">
-      <h1>Welcome to My Blog: Navigating Azure, GitHub, and DevOps Challenges 🚀</h1>
-      <p class="lead">Join me on a journey through the world of Azure, GitHub, and DevOps as I share insights, solutions, and experiences to help you overcome challenges and achieve success. Opinions are my own.</p>
+<div class="container home">
+  <section class="home-hero" aria-labelledby="home-title">
+    <p class="home-eyebrow">Cloud architecture · Engineering · Community</p>
+    <h1 id="home-title">Practical ideas for building in the cloud.</h1>
+    <p class="home-intro">Explore Azure, GitHub and DevOps through real-world insights, guides and lessons learned. Opinions are my own.</p>
+    <div class="home-actions">
+      <a class="home-action home-action-primary" href="#latest">Explore the latest posts <span aria-hidden="true">→</span></a>
+      <a class="home-action home-action-secondary" href="/resume/">About Sujith <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-  <div class="row mt-1">
-    <div class="col-lg-9">
+  </section>
+  <div class="row home-content" id="latest">
+    <div class="col-lg-9 home-posts">
+      <div class="home-section-heading">
+        <div>
+          <p class="home-eyebrow">From the blog</p>
+          <h2>Latest insights</h2>
+        </div>
+        <a href="/posts/">All posts <span aria-hidden="true">→</span></a>
+      </div>
       {{ $posts := where (where site.RegularPages "Section" "posts") ".Params.unlisted" "!=" true }}
       {{ $sortedPosts := $posts.ByLastmod.Reverse }}
 

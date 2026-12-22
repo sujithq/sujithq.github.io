@@ -48,6 +48,9 @@
   <link rel="stylesheet" href="{{ $themeCustom.RelPermalink }}" integrity="{{ $themeCustom.Data.Integrity }}">
 {{ end }}
 
+{{ $site := partial "get-stylesheet.html" (dict "Resource" (resources.Get "scss/site.scss")) }}
+<link rel="stylesheet" href="{{ $site.RelPermalink }}" integrity="{{ $site.Data.Integrity }}">
+
 {{ $aos := partial "get-stylesheet.html" (dict "Resource" (resources.Get "vendor/aos/css/aos.css")) }}
 <link rel="stylesheet" href="{{ $aos.RelPermalink }}" integrity="{{ $aos.Data.Integrity }}">
 
