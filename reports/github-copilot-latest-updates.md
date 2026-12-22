@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub Copilot and Copilot-impacting updates.
-post_date: 2026-12-18
+post_date: 2026-12-21
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -672,3 +672,5 @@ completed deprecation is shown.
 | 2026-12-18 | [Separate policy for Copilot in GitHub Mobile](https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/) | Update | GitHub now provides a standalone enterprise policy to control whether teams can use GitHub Copilot in GitHub Mobile. The policy is generally available. |
 | 2026-12-18 | [Gemini Helium in GitHub Copilot](https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/) | Update | Google’s Gemini Helium is now generally available in GitHub Copilot. It is intended for agentic coding workflows that use a sequence of tool calls to complete tasks. |
 | 2026-12-18 | [GitHub Copilot models deprecated on December 18, 2026](https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/) | Deprecated | GitHub deprecated a set of Copilot models across all Copilot experiences on December 18, 2026. The change applies to Copilot Chat, inline edits, ask and agent modes, and code completions. |
+| 2026-12-21 | [GPT-Ada is now in private preview for GitHub Copilot](https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/) | Update | OpenAI’s GPT-Ada is available in private preview for GitHub Copilot to a limited group of customers. This is an early access rollout, not a general availability release. |
+| 2026-12-21 | [Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot](https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/) | Update | Claude Opus 5.6 and Claude Sonnet 5.6 are now generally available in GitHub Copilot. The changelog does not include additional details beyond GA availability. |

@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub-sourced feature updates.
-post_date: 2026-12-18
+post_date: 2026-12-21
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -1429,3 +1429,8 @@ completed deprecation is shown.
 | 2026-12-18 | [Gemini Helium in GitHub Copilot](https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/) | Update | Google’s Gemini Helium is now generally available in GitHub Copilot. It is intended for agentic coding workflows that use a sequence of tool calls to complete tasks. |
 | 2026-12-18 | [GitHub Apps now trust Actions workflows as credentials](https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/) | Update | GitHub Apps now support workload federation for GitHub Actions workflows in public preview. This lets trusted workflows be used as credentials as part of GitHub Actions security changes. |
 | 2026-12-18 | [GitHub Copilot models deprecated on December 18, 2026](https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/) | Deprecated | GitHub deprecated a set of Copilot models across all Copilot experiences on December 18, 2026. The change applies to Copilot Chat, inline edits, ask and agent modes, and code completions. |
+| 2026-12-21 | [Code scanning webhook for completed SARIF uploads](https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/) | Update | GitHub added a new `code_scanning_analysis` webhook `completed` event for SARIF uploads. It lets you know when code scanning processing finishes without polling the API. |
+| 2026-12-21 | [GPT-Ada is now in private preview for GitHub Copilot](https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/) | Update | OpenAI’s GPT-Ada is available in private preview for GitHub Copilot to a limited group of customers. This is an early access rollout, not a general availability release. |
+| 2026-12-21 | [Issue timeline preview on by default and draft issue status](https://blog.github.com/changelog/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status/) | Update | GitHub is enabling the focused issue timeline public preview by default on github.com for all plans, with rollout to complete over the coming week. The post also mentions a draft issue status feature. |
+| 2026-12-21 | [Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot](https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/) | Update | Claude Opus 5.6 and Claude Sonnet 5.6 are now generally available in GitHub Copilot. The changelog does not include additional details beyond GA availability. |
+| 2026-12-21 | [Email notification fixes on github.com](https://blog.github.com/changelog/2026-12-21-email-notification-fixes-on-github-com/) | Update | GitHub fixed several issues affecting notification emails on github.com. The changes include updates to email headers and a fix for the "Pull Request pushes" email setting. |
