@@ -11,8 +11,9 @@
 {{ end }}
 
 {{ if not .isIndex }}
-  <a href="{{$home.Permalink}}"><i class="fas fa-arrow-left mx-1"></i>All posts</a>
-  <div class="text-center">
+  <header class="post-header">
+    <a class="post-back-link" href="{{$home.Permalink}}"><i class="fas fa-arrow-left mx-1"></i>All posts</a>
+  <div class="post-meta">
     <span class="mx-1">Written by</span>
     <span>
       {{ if $resume }}
@@ -24,14 +25,15 @@
     <span class="mx-1">•</span>
     <span>{{ with .page.Lastmod }}{{ . | time.Format $.page.Site.Params.dateFormat }}{{ else }}{{ .page.Date | time.Format .page.Site.Params.dateFormat }}{{ end }}</span>
   </div>
-  <h1 class="text-center"><strong>{{ .page.Title }}</strong></h1>
+  <h1 class="post-title text-center"><strong>{{ .page.Title }}</strong></h1>
+  </header>
   {{ if .page.Params.audio }}
     {{ partial "audio-player.html" (dict "src" "tts.ogg") }}
   {{ end }}
 
 {{ end }}
 <div class="card border-0 mt-3 mb-3">
-  <div class="text-center">
+  <div class="post-cover text-center">
     {{/* Optimised cover image: use Page Resource if available, else fallback to static */}}
     {{ $cover := .page.Resources.Get "cover.jpg" }}
     {{ if $cover }}
@@ -92,7 +94,7 @@
     <div class="d-flex align-items-center">
       <span>{{ with .page.Lastmod }}{{ . | time.Format $.page.Site.Params.dateFormat }}{{ else }}{{ .page.Date | time.Format .page.Site.Params.dateFormat }}{{ end }}</span>
     </div>
-    <div>
+    <div class="post-content">
       {{ if .useContent }}
         {{ .page.Content }}
       {{ else }}

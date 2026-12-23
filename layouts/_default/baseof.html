@@ -3,7 +3,7 @@
     <head>
         {{ partialCached "head" . .RelPermalink }}
     </head>
-    <body>
+    <body class="{{ .Section }} {{ .Type }}{{ if .IsHome }} home{{ end }}">
         <header id="header" class="header sticky-top">
             {{ partial "header" . }}
         </header>
