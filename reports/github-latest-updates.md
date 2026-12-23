@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub-sourced feature updates.
-post_date: 2026-12-21
+post_date: 2026-12-22
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -1434,3 +1434,5 @@ completed deprecation is shown.
 | 2026-12-21 | [Issue timeline preview on by default and draft issue status](https://blog.github.com/changelog/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status/) | Update | GitHub is enabling the focused issue timeline public preview by default on github.com for all plans, with rollout to complete over the coming week. The post also mentions a draft issue status feature. |
 | 2026-12-21 | [Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot](https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/) | Update | Claude Opus 5.6 and Claude Sonnet 5.6 are now generally available in GitHub Copilot. The changelog does not include additional details beyond GA availability. |
 | 2026-12-21 | [Email notification fixes on github.com](https://blog.github.com/changelog/2026-12-21-email-notification-fixes-on-github-com/) | Update | GitHub fixed several issues affecting notification emails on github.com. The changes include updates to email headers and a fix for the "Pull Request pushes" email setting. |
+| 2026-12-22 | [Public monitoring adds alerts for generic patterns](https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/) | Update | Public monitoring now shows alerts for generic secret patterns in enterprise views. This includes detections like private keys and database connection strings, not just provider-specific secrets. |
+| 2026-12-22 | [Secret scanning adds a detector for Confluent](https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/) | Update | Secret scanning now includes a detector for Confluent secrets, expanding the set of credentials it can identify. The changelog entry does not provide additional implementation details. |
