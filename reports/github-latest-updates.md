@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub-sourced feature updates.
-post_date: 2026-12-22
+post_date: 2026-12-23
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -1436,3 +1436,4 @@ completed deprecation is shown.
 | 2026-12-21 | [Email notification fixes on github.com](https://blog.github.com/changelog/2026-12-21-email-notification-fixes-on-github-com/) | Update | GitHub fixed several issues affecting notification emails on github.com. The changes include updates to email headers and a fix for the "Pull Request pushes" email setting. |
 | 2026-12-22 | [Public monitoring adds alerts for generic patterns](https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/) | Update | Public monitoring now shows alerts for generic secret patterns in enterprise views. This includes detections like private keys and database connection strings, not just provider-specific secrets. |
 | 2026-12-22 | [Secret scanning adds a detector for Confluent](https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/) | Update | Secret scanning now includes a detector for Confluent secrets, expanding the set of credentials it can identify. The changelog entry does not provide additional implementation details. |
+| 2026-12-23 | [Secret scanning adds CrowdStrike and GoDaddy detectors](https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/) | Update | GitHub Secret Scanning now detects additional secret formats for CrowdStrike and GoDaddy. The change expands detection coverage for these providers. |
