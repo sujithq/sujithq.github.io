@@ -34,4 +34,24 @@ test.describe('Interior page design', () => {
     await expect(page.locator('body')).toHaveClass(/tags/);
     await expect(page.locator('.taxonomy-panel')).toBeVisible();
   });
+
+  test('styles update cards, shared widgets, and the footer', async ({ page }) => {
+    await page.goto('/updates2/');
+
+    await expect(page.locator('.updates2-archive-card')).toBeVisible();
+    await expect(page.locator('.update-card').first()).toBeVisible();
+    await expect(page.locator('.site-pagination')).toBeAttached();
+
+    await page.goto('/');
+    await expect(page.locator('.site-widgets')).toBeVisible();
+    await expect(page.locator('.site-footer')).toBeAttached();
+  });
+
+  test('styles article sharing controls and reading content', async ({ page }) => {
+    await page.goto('/posts/2026/04/manage-agent-skills-github-cli/');
+
+    await expect(page.locator('.share-actions')).toBeVisible();
+    await expect(page.locator('.post-content')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
 });

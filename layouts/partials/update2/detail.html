@@ -8,8 +8,9 @@
 {{ end }}
 
 {{ if not .isIndex }}
-  <a href="{{$home.Permalink}}"><i class="fas fa-arrow-left mx-1"></i>All updates</a>
-  <div class="text-center">
+  <header class="update-header">
+  <a class="post-back-link" href="{{$home.Permalink}}"><i class="fas fa-arrow-left mx-1"></i>All updates</a>
+  <div class="post-meta">
     <span class="mx-1">Written by</span>
     <span>
       {{ if $resume }}
@@ -21,7 +22,8 @@
     <span class="mx-1">•</span>
     <span>{{ with .page.Lastmod }}{{ . | time.Format $.page.Site.Params.dateFormat }}{{ else }}{{ .page.Date | time.Format .page.Site.Params.dateFormat }}{{ end }}</span>
   </div>
-  <h1 class="text-center"><strong>{{ .page.Title }}</strong></h1>
+  <h1 class="post-title text-center"><strong>{{ .page.Title }}</strong></h1>
+  </header>
 {{ end }}
 <div class="card border-0 mt-3 mb-3">
   <div class="text-center mt-3">
@@ -54,11 +56,13 @@
       <span>{{ with .page.Lastmod }}{{ . | time.Format $.page.Site.Params.dateFormat }}{{ else }}{{ .page.Date | time.Format .page.Site.Params.dateFormat }}{{ end }}</span>
     </div>
     <div>
+      <div class="post-content">
       {{ if .useContent }}
         {{ .page.Content }}
       {{ else }}
         {{ .page.Params.description }}
       {{ end }}
+      </div>
     </div>
     <!-- GitAds Banner -->
   {{ partial "gitads-banner.html" }}
