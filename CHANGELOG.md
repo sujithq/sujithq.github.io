@@ -7,3 +7,6 @@ remains in Git.
 
 - Added repository-wide AI contributor guidance and scoped shipping procedures.
 - Added issue, pull request, and reviewer-agent templates.
+- Redesigned the site with a Microsoft Fluent-inspired theme shared by every
+  page type, a Cloud Solution Architect home page, and consistent light and
+  dark modes.
