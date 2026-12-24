@@ -1,65 +1,81 @@
 {{ define "main" }}
+{{ $pageSize := 6 }}
+{{ $posts := where (where site.RegularPages "Section" "posts") ".Params.unlisted" "!=" true }}
+{{/* .Paginate builds the page structure; the slice below keeps last-modified order. */}}
+{{ $paginator := .Paginate $posts $pageSize }}
+{{ $pages := first $pageSize (after (mul (sub $paginator.PageNumber 1) $pageSize) $posts.ByLastmod.Reverse) }}
+{{ $isFirstPage := eq $paginator.PageNumber 1 }}
 
-{{ $defaultPageSize := 6 }} <!-- Default number of posts per page -->
-{{ $pageSize := $defaultPageSize }}
+{{ if $isFirstPage }}
+<section class="hero">
+  <div class="container hero-layout">
+    <div>
+      <p class="hero-eyebrow">Cloud Solution Architect, AI + App Innovation at Microsoft</p>
+      <h1>Building intelligent apps on Azure and GitHub</h1>
+      <p class="lead">Practical guides and field notes on Azure AI, cloud architecture, platform engineering and DevOps, written to help you design it, ship it and run it.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#latest-posts">Read the latest posts</a>
+        <a class="btn btn-outline-primary" href="/resume/">View my resume</a>
+      </div>
+      <p class="hero-note">Opinions are my own.</p>
+    </div>
+    <div class="hero-profile">
+      {{ with resources.Get "images/Sujith_Quintelier.jpg" }}
+        {{ $photo := .Fill "288x288 webp" }}
+        <img src="{{ $photo.RelPermalink }}" alt="Portrait of Sujith Quintelier" width="288" height="288">
+      {{ end }}
+      <div>
+        <p class="hero-name">Sujith Quintelier</p>
+        <p>Helping customers build modern solutions with Azure AI, GitHub and cloud-native technologies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
 
 <div class="container">
+  {{ if $isFirstPage }}
+  <section aria-labelledby="focus-areas">
+    <h2 class="section-title" id="focus-areas">Focus areas</h2>
+    <div class="focus-grid">
+      {{ range slice
+        (dict "path" "/categories/ai" "icon" "fas fa-robot" "title" "AI and agents" "text" "Azure AI, GitHub Copilot and agentic workflows.")
+        (dict "path" "/categories/architecture" "icon" "fas fa-sitemap" "title" "Architecture" "text" "Design patterns and decisions for Azure workloads.")
+        (dict "path" "/categories/devops" "icon" "fas fa-code-branch" "title" "DevOps and platforms" "text" "GitHub Actions, Terraform and platform engineering.")
+        (dict "path" "/categories/cloud-governance" "icon" "fas fa-shield-alt" "title" "Governance" "text" "Policy, security and cost control at scale.")
+      }}
+        {{ $area := . }}
+        {{ with site.GetPage .path }}
+          <a class="focus-card" href="{{ .RelPermalink }}">
+            <i class="{{ $area.icon }}" aria-hidden="true"></i>
+            <h3>{{ $area.title }}</h3>
+            <p>{{ $area.text }}</p>
+          </a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
   <div class="row">
-    <div class="col-lg">
-      <h1>Welcome to My Blog: Navigating Azure, GitHub, and DevOps Challenges 🚀</h1>
-      <p class="lead">Join me on a journey through the world of Azure, GitHub, and DevOps as I share insights, solutions, and experiences to help you overcome challenges and achieve success. Opinions are my own.</p>
-    </div>
-  </div>
-  <div class="row mt-1">
-    <div class="col-lg-9">
-      {{ $posts := where (where site.RegularPages "Section" "posts") ".Params.unlisted" "!=" true }}
-      {{ $sortedPosts := $posts.ByLastmod.Reverse }}
-
-      {{/* We need Hugo to create pagination structure, so use original posts for pagination */}}
-      {{ $paginator := .Paginate $posts $pageSize }}
-
-      {{/* Now override with our sorted posts for the current page */}}
-      {{ $currentPage := $paginator.PageNumber }}
-      {{ $totalPosts := len $sortedPosts }}
-      {{ $startIndex := mul (sub $currentPage 1) $pageSize }}
-      {{ $endIndex := add $startIndex $pageSize }}
-
-      {{/* Get posts for current page while preserving lastmod sort order */}}
-      {{ $pages := slice }}
-      {{ range $index, $post := $sortedPosts }}
-        {{ if and (ge $index $startIndex) (lt $index $endIndex) }}
-          {{ $pages = $pages | append $post }}
-        {{ end }}
+    <section class="col-lg-9" aria-labelledby="latest-posts">
+      {{ if $isFirstPage }}
+        <h2 class="section-title" id="latest-posts">Latest posts</h2>
+      {{ else }}
+        <h1 class="section-title" id="latest-posts">Latest posts: page {{ $paginator.PageNumber }}</h1>
       {{ end }}
-
-      {{ $total := len $pages }}
-      {{ $index := 0 }}  {{/* Manual index tracking */}}
-      {{ range seq 0 (sub $total 1) }}  {{/* Iterate manually */}}
-        {{ if ge $index $total }}  {{/* Stop if index exceeds total pages */}}
-          {{ break }}
+      <div class="post-grid">
+        {{ range $pages }}
+          {{ partial "blog/card.html" . }}
         {{ end }}
-        {{ $page := index $pages $index }}
-        {{ if eq $index 0 }}
-          {{ partial "blog/two" (dict "page" $page "index" $index "pages" $pages) }}
-          {{ $index = add $index 2 }}  {{/* Skip 2 items and continue with the next loop */}}
-        {{ else if eq $index 2 }}
-          {{ partial "blog/two" (dict "page" $page "index" $index "pages" $pages) }}
-          {{ $index = add $index 2 }}  {{/* Skip 2 items and continue with the next loop */}}
-        {{ else if eq $index 4 }}
-          {{ partial "blog/two" (dict "page" $page "index" $index "pages" $pages) }}
-          {{ $index = add $index 2 }}  {{/* Skip 2 items and continue with the next loop */}}
-        {{ end }}
-      {{ end }}
-    </div>
-    <div class="col-lg-3 sidebar ps-lg-3">
+      </div>
+      <div class="d-flex justify-content-center">
+        {{ partial "pagination.html" (dict "paginator" $paginator) }}
+      </div>
+    </section>
+    <aside class="col-lg-3" aria-label="Browse the blog">
       {{ partial "sidebar.html" (dict "page" .) }}
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-lg-9 d-flex justify-content-center">
-      {{/* Use the theme's pagination partial with our paginator */}}
-      {{ partial "pagination.html" (dict "paginator" $paginator) }}
-    </div>
+    </aside>
   </div>
 </div>
 {{ end }}

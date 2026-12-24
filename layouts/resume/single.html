@@ -2,7 +2,7 @@
 {{ $global := . }}
 
 <div class="container">
-  <div class="row mt-5">
+  <div class="row">
     <div class="col-lg m-0">
       <div class="card border-primary mb-3">
         <div class="card-header text-center">
@@ -10,7 +10,7 @@
           {{ $author := site.GetPage (printf "authors/%s" .) }}
           {{ partial "gravatar/avatar-params" (dict "Email" $author.Params.email "ClassName" "rounded-circle flex-shrink-0 center-text" "Size" "150" "Alt" $author.Title) }}
           {{ with $author }}
-            <h1 class="center-text">{{ .Title }}</h2>
+            <h1 class="center-text">{{ .Title }}</h1>
             <h2 class="center-text"><a href="{{ .Params.organizations.url }}">{{.Params.organizations.name}}</a></h2>
             <div class="social-links  center-text">
               {{- $startYear := int (or .Params.experience_start_year 2000) -}}

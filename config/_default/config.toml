@@ -12,7 +12,7 @@ buildFuture = false
   description = "Azure, cloud, and tech blog by Sujith Quintelier. Find tutorials, guides, and insights on GitHub, Azure, Terraform, DevOps, and more."
   tags = ['Azure', 'GitHub', 'Blog', 'Resume', 'Sujith', 'Quintelier', 'sujithq', 'DevOps']
   twitter = "@sujithq"
-  themeColor = "#6a1d57"
+  themeColor = "#0f6cbd"
   socialImage = "images/Sujith_Quintelier.jpg"
   author = "Sujith Quintelier"
   prismjsTheme = "solarizedlight" # coy dark funky okaidia solarizedlight tomorrow twilight
@@ -127,27 +127,33 @@ buildFuture = false
    url = "/updates/"
    weight = 5
  [[menu.main]]
-   identifier = "legal"
-   name = "Legal"
-   weight = 6
- [[menu.main]]
-   identifier = "legal-contact"
+   identifier = "contact"
    name = "Contact"
    url = "/contact/"
-   weight = 1
-   parent = "legal"
+   weight = 7
  [[menu.main]]
-   identifier = "legal-about"
+   identifier = "about"
    name = "About"
    url = "/about/"
-   weight = 2
-   parent = "legal"
- [[menu.main]]
-   identifier = "legal-privacy"
+   weight = 6
+ [[menu.footer]]
+   identifier = "privacy"
    name = "Privacy"
    url = "/privacy/"
+   weight = 1
+
+ [[menu.footer]]
+   identifier = "cookies"
+   name = "Cookies"
+   url = "/cookies/"
+   weight = 2
+
+ [[menu.footer]]
+   identifier = "contact-footer"
+   name = "Contact"
+   url = "/contact/"
    weight = 3
-   parent = "legal"
+
 [services]
   # Disqus disabled site-wide to avoid third-party loads without explicit opt-in
   # [services.disqus]

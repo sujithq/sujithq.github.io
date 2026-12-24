@@ -24,41 +24,49 @@ baseURL = 'http://localhost:1313/'
 
 [[params.socials]]
   name = "linkedin"
+  label = "LinkedIn"
   url = "https://www.linkedin.com/in/sujithquintelier/"
   icon = "fab fa-linkedin"
 
 [[params.socials]]
   name = "github"
+  label = "GitHub"
   url = "https://github.com/sujithq/"
   icon = "fab fa-github"
 
 [[params.socials]]
   name = "twitter"
+  label = "X"
   url = "https://x.com/SujithQ/"
   icon = "fab fa-x-twitter"
 
 [[params.socials]]
   name = "mastodon"
+  label = "Mastodon"
   url = "https://mastodon.social/@sujithq"
   icon = "fab fa-mastodon"
 
 [[params.socials]]
   name = "bsky"
+  label = "Bluesky"
   url = "https://bsky.app/profile/sujithq.bsky.social"
   icon = "fa-brands fa-bluesky"
 
 [[params.socials]]
   name = "facebook"
+  label = "Facebook"
   url = "https://www.facebook.com/sujith.quintelier/"
   icon = "fab fa-facebook"
 
 [[params.socials]]
   name = "instagram"
+  label = "Instagram"
   url = "https://www.instagram.com/sujithquintelier/"
   icon = "fab fa-instagram"
 
 [[params.socials]]
   name = "buymeacoffee"
+  label = "Buy Me a Coffee"
   url = "https://www.buymeacoffee.com/sujithq"
   icon = "fa fa-mug-hot"
 
@@ -69,6 +77,9 @@ baseURL = 'http://localhost:1313/'
   [[module.mounts]]
     source = "assets"
     target = "assets"
+  [[module.mounts]]
+    source = "static/images/Sujith_Quintelier.jpg"
+    target = "assets/images/Sujith_Quintelier.jpg"
   [[module.mounts]]
     source = "hugo_stats.json"
     target = "assets/watching/hugo_stats.json"

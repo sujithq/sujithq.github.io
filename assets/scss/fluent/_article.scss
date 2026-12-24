@@ -1,0 +1,149 @@
+.article {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
+.article-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: .9375rem;
+}
+
+.article-header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin-bottom: .75rem;
+    font-size: clamp(1.875rem, 4.5vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+  }
+}
+
+.article-lead {
+  color: var(--bs-secondary-color);
+  font-size: 1.1875rem;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin: 0;
+  color: var(--bs-secondary-color);
+  font-size: .9375rem;
+}
+
+.article-body {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+
+  h2 {
+    margin-top: 2.5rem;
+  }
+
+  h3 {
+    margin-top: 2rem;
+  }
+
+  p a,
+  li a,
+  td a {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  blockquote {
+    padding: .75rem 1.25rem;
+    border-left: 4px solid var(--site-accent);
+    border-radius: 0 $border-radius $border-radius 0;
+    background-color: var(--bs-tertiary-bg);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.share-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-block: 1.25rem;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: $border-radius;
+    color: var(--bs-secondary-color);
+    font-size: 1.125rem;
+  }
+
+  a:hover {
+    background-color: var(--bs-secondary-bg);
+    color: var(--site-accent);
+    text-decoration: none;
+  }
+}
+
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block: 1rem;
+}
+
+.topic-label {
+  color: var(--bs-secondary-color);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.topic-pill {
+  padding: .25rem .75rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 999px;
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+  font-size: .8125rem;
+
+  &:hover {
+    border-color: var(--site-accent);
+    color: var(--site-accent);
+    text-decoration: none;
+  }
+}
+
+.topic-count {
+  margin-left: .25rem;
+  color: var(--bs-secondary-color);
+  font-weight: 600;
+}
+
+.archive-year {
+  margin: 1.5rem 0 .5rem;
+}
+
+.archive-month {
+  margin: 1.25rem 0 .75rem;
+  color: var(--bs-secondary-color);
+  font-size: 1.125rem;
+}
+
+.archive-item {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  margin-bottom: .75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+
+  img {
+    border-radius: $border-radius;
+  }
+}

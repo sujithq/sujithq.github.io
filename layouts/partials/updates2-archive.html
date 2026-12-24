@@ -31,10 +31,10 @@
               {{ $archives := $pages.GroupByDate "2006" }}
               {{ range $index, $item := $archives }}
                 {{ $KeyYear := .Key}}
-                <h2 class="mb-0" id="{{ $KeyYear }}">{{ .Key }} ({{ len $item.Pages }})</h2>
+                <h2 class="archive-year" id="{{ $KeyYear }}">{{ .Key }} ({{ len $item.Pages }})</h2>
                 {{ $pgs := $item.Pages.GroupByDate "January" }}
                 {{ range $idx, $it := $pgs }}
-                  <h3 id="{{ $KeyYear }}{{ .Key }}" class="ms-2 mb-0">{{ .Key }} ({{ len $it.Pages }})</h3>
+                  <h3 id="{{ $KeyYear }}{{ .Key }}" class="archive-month">{{ .Key }} ({{ len $it.Pages }})</h3>
                   <div class="row g-3 w-100">
                   {{ range $inx, $itm := ($it.Pages) }}
                     {{/* Derive cover image same way as detail.html: take last tag and map to assets/media/updates/<tag>.jpg */}}

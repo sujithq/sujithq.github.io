@@ -1,0 +1,25 @@
+.scroll-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1030;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $border-radius;
+  background-color: $primary;
+  color: $white;
+  box-shadow: var(--site-shadow-hover);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s ease;
+
+  &:hover {
+    background-color: shade-color($primary, 15%);
+    color: $white;
+  }
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}

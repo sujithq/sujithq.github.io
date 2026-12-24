@@ -1,20 +1,14 @@
-<div class="container-fluid bg-primary copyright text-center mt-4">
-  <p>© <span>Copyright 2018-Present</span>
-    <strong class="px-1 sitename">Sujith Quintelier</strong>
-    <span>All Rights Reserved</span>
-    • <a href="/index.xml" class="text-white" title="RSS Feed">
-      <i class="fas fa-rss"></i> RSS
-    </a>
+<div class="container">
+  <div class="footer-top">
+    <ul class="footer-links">
+      {{- range .Site.Menus.footer }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+      {{- end }}
+      <li><a href="/index.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a></li>
+    </ul>
+    {{ partial "socials.html" . }}
+  </div>
+  <p class="footer-note">
+    © 2018-Present Sujith Quintelier. All rights reserved. Built with <a href="https://getbootstrap.com/" rel="nofollow">Bootstrap</a> and <a href="https://fontawesome.com/" rel="nofollow">Font Awesome</a>.
   </p>
-  {{- if .Site.Menus.footer }}
-  <p class="footer-links">
-    {{- range .Site.Menus.footer }}
-      <a href="{{ .URL }}" class="text-white">{{ .Name }}</a>
-      {{- if not (eq . (index (last 1 $.Site.Menus.footer) 0)) }} • {{ end }}
-    {{- end }}
-  </p>
-  {{- end }}
-  <!-- <p>Made by <a href="https://thomaspark.co/">Thomas Park</a>.</p> -->
-  <!-- <p>Code released under the <a href="https://github.com/sujithq/quintelier.dev/blob/master/LICENSE">MIT License</a>.</p> -->
-  <p>Based on <a href="https://getbootstrap.com/" rel="nofollow">Bootstrap</a>. Icons from <a href="https://icons.getbootstrap.com/" rel="nofollow">Bootstrap Icons</a> and <a href="https://fontawesome.com/" rel="nofollow">Font Awesome</a>. Web fonts from <a href="https://fonts.google.com/" rel="nofollow">Google</a>.</p>
 </div>

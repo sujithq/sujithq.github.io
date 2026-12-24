@@ -27,11 +27,11 @@ document.addEventListener('DOMContentLoaded', function () {
           { name: 'Languages & Frameworks' },
         ],
         rings: [
-          { name: 'Authority field', color: '#7b2952' },
-          { name: 'Good knowledge', color: '#140126' },
-          { name: 'Some knowledge', color: '#0240a7' },
-          { name: 'No knowledge', color: '#bcc3cc' },
-          { name: 'No Interest', color: '#985a3e' },
+          { name: 'Authority field', color: '#0f6cbd' },
+          { name: 'Good knowledge', color: '#03787c' },
+          { name: 'Some knowledge', color: '#8764b8' },
+          { name: 'No knowledge', color: '#7a7a7a' },
+          { name: 'No Interest', color: '#bc4b09' },
         ],
         entries: data.entries,
       });

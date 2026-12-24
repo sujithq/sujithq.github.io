@@ -4,19 +4,15 @@
 // This file contains your custom theme and styling and generates theme-custom.css
 
 // Import necessary Bootstrap variables for theme customization
+@import "fluent/variables";
 @import "node_modules/bootstrap/scss/functions";
 @import "node_modules/bootstrap/scss/variables";
-@import "xebia/variables";
-//@import "xebia/variables_ms";";
 
 // ------------------------------
 // 2) Your theme & custom modules
 // ------------------------------
-@import "xebia/bootswatch";
-// @import "xebia/footer";
-// @import "xebia/scrolltop";
-// @import "xebia/sharingButtons"; // to be removed?
-// @import "xebia/timeline"; // to be removed?
+@import "fluent/theme";
+@import "components/pagination";
 
 // ------------------------------
 // 3) Icons - Using Font Awesome instead of Bootstrap Icons

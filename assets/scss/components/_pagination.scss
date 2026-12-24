@@ -47,20 +47,6 @@
     transition: all 0.2s ease;
   }
 
-  // Style for first/last navigation buttons
-  .page-link[aria-label="First"],
-  .page-link[aria-label="Last"] {
-    background-color: var(--bs-secondary);
-    border-color: var(--bs-secondary);
-    color: white;
-
-    &:hover {
-      background-color: var(--bs-primary);
-      border-color: var(--bs-primary);
-      color: white;
-    }
-  }
-
   // Hide first/last buttons on very small screens to save space
   @media (max-width: 400px) {
     .page-link[aria-label="First"],

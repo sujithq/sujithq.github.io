@@ -2,7 +2,7 @@
 
 {{ if or (eq .Type "update_categories") (eq .Type "timeframes") (eq .Type "update_tags") }}
 <div class="container">
-  <div class="row mt-5">
+  <div class="row">
     <div class="col-lg mt-3">
       <div class="card border-primary mb-3">
     <div class="card-body">
@@ -14,7 +14,7 @@
           {{ $termPages = where $termPages (printf ".Params.%s" $.Type) "intersect" (slice .Term) }}
           {{ $correctCount := len $termPages }}
           {{ if gt $correctCount 0 }}
-            <a href="{{ .Page.RelPermalink }}"><span class="badge rounded-pill bg-primary fs-5 mx-1">{{ .Page.Title }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $correctCount }}</span></span></a>
+            <a class="topic-pill" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="topic-count">{{ $correctCount }}</span></a>
           {{ end }}
         {{ end }}
     </div>
@@ -24,7 +24,7 @@
 </div>
 {{ else }}
 <div class="container">
-  <div class="row mt-5">
+  <div class="row">
     <div class="col-lg mt-3">
       <div class="card border-primary mb-3">
     <div class="card-body">
@@ -36,7 +36,7 @@
           {{ $termPages = where $termPages (printf ".Params.%s" $.Type) "intersect" (slice .Page.Title) }}
           {{ $correctCount := len $termPages }}
           {{ if gt $correctCount 0 }}
-            <a href="{{ .Page.RelPermalink }}"><span class="badge rounded-pill bg-primary fs-5 mx-1">{{ .Page.Title }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $correctCount }}</span></span></a>
+            <a class="topic-pill" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="topic-count">{{ $correctCount }}</span></a>
           {{ end }}
         {{ end }}
     </div>

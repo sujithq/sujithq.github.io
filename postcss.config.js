@@ -44,7 +44,7 @@ const purgecss = require("@fullhuman/postcss-purgecss")({
     standard: [
       "active", "show", "fade", "collapse", "collapsing", "modal-backdrop",
       "dark", "light", "auto",
-      "ubb-node", "ubb-actions-cell", "is-idle", "is-pass", "is-warn", "is-block",
+      /^ubb-/, "is-idle", "is-pass", "is-warn", "is-block",
       "dropdown-item-dark", "dropdown-item-light",
       "bs-theme", "data-bs-theme",
       "color-mode-toggler", "color-mode-toggle",
@@ -94,6 +94,8 @@ const purgecss = require("@fullhuman/postcss-purgecss")({
       /:root/,
       /\[data-bs-/,
     ],
+    // Bundles share variables: one file can define what another file uses.
+    variables: [/^--bs-/, /^--site-/],
   },
   variables: true,
   keyframes: true,

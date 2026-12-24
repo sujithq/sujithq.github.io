@@ -1,7 +1,5 @@
-<div class="header-social-links">
-  {{ with .Site.Params.socials }}
-    {{ range . }}
-      <a href="{{ .url }}" target="_blank" class="{{ .name }}"><i class="{{ .icon }}"></i></a>
-    {{ end }}
+<ul class="footer-links">
+  {{ range .Site.Params.socials }}
+    <li><a class="social-link" href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .label }}" title="{{ .label }}"><i class="{{ .icon }}" aria-hidden="true"></i></a></li>
   {{ end }}
-</div>
+</ul>

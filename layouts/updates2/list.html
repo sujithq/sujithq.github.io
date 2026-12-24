@@ -7,15 +7,15 @@
       <div class="card-body">
         <div class="container mt-0">
           <div class="d-flex gap-1 flex-wrap">
-            <h2><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCategory" aria-expanded="false" aria-controls="collapseCategory">
+            <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCategory" aria-expanded="false" aria-controls="collapseCategory">
     Browse by category
-  </button></h2>
-  <h2><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTags" aria-expanded="false" aria-controls="collapseTags">
+  </button>
+  <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTags" aria-expanded="false" aria-controls="collapseTags">
     Browse by tags
-  </button></h2>
-  <h2><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTimeframes" aria-expanded="false" aria-controls="collapseTimeframes">
+  </button>
+  <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTimeframes" aria-expanded="false" aria-controls="collapseTimeframes">
     Browse by timeframe
-  </button></h2>
+  </button>
           </div>
 
             <div class="collapse" id="collapseCategory">
@@ -28,11 +28,11 @@
           {{ $termPage := $pagesForTerm.Page }}
           {{ $termSlug := $term | lower | replace "’" "" | replace "'" "" | replace ":" "" | replaceRE "\\s+" "-" | replaceRE "[^[:alnum:]#\\+\\-]" "" | replaceRE "-+" "-" | strings.TrimPrefix "-" | strings.TrimSuffix "-" }}
           {{ if $termPage }}
-          <a href="{{ $termPage.RelPermalink }}"><span class="badge rounded-pill bg-primary fs-5 mx-1">{{ $term }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $count }}</span></span></a>
+          <a class="topic-pill" href="{{ $termPage.RelPermalink }}">{{ $term }} <span class="topic-count">{{ $count }}</span></a>
           {{ else if $termSlug }}
-          <a href="{{ printf "/update_categories/%s/" (urlquery $termSlug) }}"><span class="badge rounded-pill bg-primary fs-5 mx-1">{{ $term }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $count }}</span></span></a>
+          <a class="topic-pill" href="{{ printf "/update_categories/%s/" (urlquery $termSlug) }}">{{ $term }} <span class="topic-count">{{ $count }}</span></a>
           {{ else }}
-          <span class="badge rounded-pill bg-primary fs-5 mx-1">{{ $term }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $count }}</span></span>
+          <span class="topic-pill">{{ $term }} <span class="topic-count">{{ $count }}</span></span>
           {{ end }}
         {{- end -}}
     </div>
@@ -48,11 +48,11 @@
           {{ $termPage := $pagesForTerm.Page }}
           {{ $termSlug := $term | lower | replace "’" "" | replace "'" "" | replace ":" "" | replaceRE "\\s+" "-" | replaceRE "[^[:alnum:]#\\+\\-]" "" | replaceRE "-+" "-" | strings.TrimPrefix "-" | strings.TrimSuffix "-" }}
           {{ if $termPage }}
-          <a href="{{ $termPage.RelPermalink }}"><span class="badge rounded-pill bg-secondary fs-5 mx-1">{{ $term }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $count }}</span></span></a>
+          <a class="topic-pill" href="{{ $termPage.RelPermalink }}">{{ $term }} <span class="topic-count">{{ $count }}</span></a>
           {{ else if $termSlug }}
-          <a href="{{ printf "/update_tags/%s/" (urlquery $termSlug) }}"><span class="badge rounded-pill bg-secondary fs-5 mx-1">{{ $term }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $count }}</span></span></a>
+          <a class="topic-pill" href="{{ printf "/update_tags/%s/" (urlquery $termSlug) }}">{{ $term }} <span class="topic-count">{{ $count }}</span></a>
           {{ else }}
-          <span class="badge rounded-pill bg-secondary fs-5 mx-1">{{ $term }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $count }}</span></span>
+          <span class="topic-pill">{{ $term }} <span class="topic-count">{{ $count }}</span></span>
           {{ end }}
         {{- end -}}
     </div>
@@ -68,11 +68,11 @@
           {{ $termPage := $pagesForTerm.Page }}
           {{ $termSlug := $term | lower | replace "’" "" | replace "'" "" | replace ":" "" | replaceRE "\\s+" "-" | replaceRE "[^[:alnum:]#\\+\\-]" "" | replaceRE "-+" "-" | strings.TrimPrefix "-" | strings.TrimSuffix "-" }}
           {{ if $termPage }}
-          <a href="{{ $termPage.RelPermalink }}"><span class="badge rounded-pill bg-info text-dark fs-5 mx-1">{{ $term }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $count }}</span></span></a>
+          <a class="topic-pill" href="{{ $termPage.RelPermalink }}">{{ $term }} <span class="topic-count">{{ $count }}</span></a>
           {{ else if $termSlug }}
-          <a href="{{ printf "/timeframes/%s/" (urlquery $termSlug) }}"><span class="badge rounded-pill bg-info text-dark fs-5 mx-1">{{ $term }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $count }}</span></span></a>
+          <a class="topic-pill" href="{{ printf "/timeframes/%s/" (urlquery $termSlug) }}">{{ $term }} <span class="topic-count">{{ $count }}</span></a>
           {{ else }}
-          <span class="badge rounded-pill bg-info text-dark fs-5 mx-1">{{ $term }}<span class="badge rounded-pill text-bg-danger mx-1 m-0">{{ $count }}</span></span>
+          <span class="topic-pill">{{ $term }} <span class="topic-count">{{ $count }}</span></span>
           {{ end }}
         {{- end -}}
     </div>
@@ -103,10 +103,10 @@
   <div class="row g-0 mt-3 mb-3">
     <div class="col-lg-12 d-flex gap-2 flex-wrap align-items-center">
       {{ if $showAll }}
-      <span class="badge text-bg-secondary fs-6">Showing full archive</span>
+      <span class="text-body-secondary">Showing full archive</span>
       <a href="{{ (site.GetPage "section" "updates2").RelPermalink }}" class="btn btn-outline-primary">Show recent updates</a>
       {{ else }}
-      <span class="badge text-bg-secondary fs-6">Showing last {{ $recentMonths }} month(s) by default</span>
+      <span class="text-body-secondary">Showing last {{ $recentMonths }} month(s) by default</span>
       <a href="/updates/archive/" class="btn btn-outline-primary">Show full archive</a>
       {{ end }}
     </div>
