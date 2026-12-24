@@ -40,7 +40,7 @@ jobs:
       pull-requests: read
     steps:
       - id: fetch_meta
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98
 
         with:
@@ -214,7 +214,8 @@ jobs:
 
       - name: Build
         if: always()
-        run: hugo --minify --gc --environment production
+        # Pull request builds use the preview domain, so their absolute links don't lead to the live site.
+        run: hugo --minify --gc --environment production ${{ github.event_name == 'pull_request' && '--baseURL https://dev.quintelier.dev/' || '' }}
 
 
       - name: Upload site artifact
@@ -344,6 +345,12 @@ jobs:
         with:
           name: site
           path: public
+
+      # The build contains the live site's CNAME, which would disconnect the preview domain.
+      - name: Set the preview domain and block search engines
+        run: |
+          echo 'dev.quintelier.dev' > public/CNAME
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
 
       - name: Deploy 🚀 (PR preview -> dev repo)
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445
