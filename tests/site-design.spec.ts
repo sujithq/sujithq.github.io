@@ -47,10 +47,47 @@ test.describe('Site design', () => {
     await expect(aboutLink).toBeVisible()
   })
 
-  for (const path of ['/', '/posts/', '/tags/', '/resume/', '/about/', '/search/', '/tools/ubb/']) {
+  test('Search - highlights matches in titles and counts the results', async ({ page }) => {
+    await page.goto('/search/?keyword=azure')
+
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(/^\d+ results for “azure”$/)
+    const titles = page.getByRole('main').getByRole('heading', { level: 3 })
+    await expect(titles.locator('mark').first()).toHaveText('Azure')
+    await expect(titles.filter({ hasText: '<mark>' })).toHaveCount(0)
+  })
+
+  test('Search - says when nothing matches', async ({ page }) => {
+    await page.goto('/search/?keyword=xyzabc123nonexistent')
+
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText('No results for “xyzabc123nonexistent”.')
+  })
+
+  test('Tech radar - draws the whole legend', async ({ page }) => {
+    await page.goto('/tools/tech-radar/')
+    await expect(page.locator('#radar .blip').first()).toBeVisible()
+
+    const hiddenLabels = await page.locator('#radar').evaluate((chart) => {
+      const bottom = chart.getBoundingClientRect().bottom
+      return [...chart.querySelectorAll('[id^="legendItem"]')].filter((label) => label.getBoundingClientRect().bottom > bottom).length
+    })
+    expect(hiddenLabels).toBe(0)
+  })
+
+  test('Diagrams - keep their size with reduced motion', async ({ page }) => {
+    const heights: number[] = []
+    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+      await page.emulateMedia({ reducedMotion })
+      await page.goto('/posts/2026/09/github-copilot-finops/')
+      await expect(page.locator('.mermaid[data-processed="true"] svg')).toHaveCount(2)
+      heights.push(await page.locator('.mermaid').last().evaluate((diagram) => Math.round(diagram.getBoundingClientRect().height)))
+    }
+    expect(heights[1]).toBe(heights[0])
+  })
+
+  for (const path of ['/', '/posts/', '/posts/2026/09/github-copilot-finops/', '/tags/', '/resume/', '/about/', '/search/?keyword=azure', '/tools/ubb/', '/tools/tech-radar/', '/tools/cert-renewal/']) {
     test(`Layout - ${path} fits a mobile viewport`, async ({ page }) => {
       await page.setViewportSize(mobileViewport)
-      await page.goto(path)
+      await page.goto(path, { waitUntil: 'networkidle' })
 
       await expect(page.getByRole('contentinfo')).toBeVisible()
       await expect

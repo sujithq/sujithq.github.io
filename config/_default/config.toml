@@ -15,7 +15,7 @@ buildFuture = false
   themeColor = "#0f6cbd"
   socialImage = "images/Sujith_Quintelier.jpg"
   author = "Sujith Quintelier"
-  prismjsTheme = "solarizedlight" # coy dark funky okaidia solarizedlight tomorrow twilight
+  prismjsTheme = "tomorrow" # coy dark funky okaidia solarizedlight tomorrow twilight
 
 [params.days]
   new = 7       # Days threshold for "New" label

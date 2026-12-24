@@ -1,5 +1,5 @@
 <div class="accordion" id="widgets">
-    {{ if site.Params.widgets.about.enabled}}
+    {{ if and site.Params.widgets.about.enabled (not .hideAbout) }}
         <div class="accordion-item rounded-top">
             <h2 class="accordion-header" id="About">
                 <button class="accordion-button rounded-top" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAbout" aria-expanded="true" aria-controls="collapseAbout">

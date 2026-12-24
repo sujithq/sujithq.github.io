@@ -23,11 +23,8 @@
 
 function radar_visualization(config) {
 
-  // Select the Bootstrap container
-  const container = document.querySelector('.container');
-
-  // Get the width of the container
-  const containerWidth = container.offsetWidth;
+  // Default to the width of the Bootstrap container
+  const containerWidth = config.width || document.querySelector('.container').offsetWidth;
   const f = 3/4;
   const diameter = 400*f;
   const q1_size = 130*f;
@@ -400,6 +397,11 @@ function radar_visualization(config) {
               });
       }
     }
+
+    // The legend can be taller than the chart, so grow the drawing to show all of it
+    const legendBox = legend.node().getBBox();
+    const legendBottom = scaled_height / 2 + (legendBox.y + legendBox.height) * config.scale;
+    svg.attr("height", Math.max(scaled_height, legendBottom + 20));
   }
 
   function wrap_text(text) {
@@ -430,7 +432,7 @@ function radar_visualization(config) {
 
         // Avoid wrap for first line (position !== 1) to not end up in a situation where the long text without
         // whitespace is wrapped (causing the first line near the legend number to be blank).
-        if (tspan.node().getComputedTextLength() > config.legend_column_width && position !== 1) {
+        if (tspan.node().getComputedTextLength() > config.legend_column_width - 10 && position !== 1) {
           line.pop();
           tspan.text(line.join(" "));
           line = [words[position]];
@@ -557,7 +559,7 @@ function radar_visualization(config) {
         .text(blip_text)
         .attr("y", 3)
         .attr("text-anchor", "middle")
-        .style("fill", "#fff")
+        .style("fill", config.colors.blip_text || "#fff")
         .style("font-family", config.font_family)
         .style("font-size", function(d) { return blip_text.length > 2 ? "8px" : "9px"; })
         .style("pointer-events", "none")

@@ -114,7 +114,7 @@
 
   {{/* Create paginator with custom size */}}
   {{ $paginator := .Paginate $displayPages $updatePageSize }}
-  {{ $title := printf "%s - %d" .Title $paginator.PageNumber }}
+  {{ $title := partial "list-title.html" (dict "page" . "number" $paginator.PageNumber) }}
 
   {{/* Pass only the current page's pages to archive partial so grouping reflects current page subset */}}
   {{ $pageItems := $paginator.Pages }}

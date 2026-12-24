@@ -26,7 +26,14 @@ html {
   outline-offset: 2px;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .main {
+  flex: 1 0 auto;
   padding-block: 2rem 3rem;
 }
 
@@ -87,6 +94,17 @@ h4 {
   }
 }
 
+// Bootstrap keeps the light palette for coloured rows in dark mode.
+@each $state in (danger, warning) {
+  [data-bs-theme="dark"] .table-#{$state} {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: var(--bs-#{$state}-bg-subtle);
+    --bs-table-border-color: var(--bs-border-color);
+    --bs-table-hover-color: var(--bs-body-color);
+    --bs-table-hover-bg: var(--bs-#{$state}-border-subtle);
+  }
+}
+
 .center-figure {
   display: flex;
   flex-direction: column;
@@ -120,7 +138,9 @@ pre[class*="language-"] {
   *::before,
   *::after {
     animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    // Not a near-zero duration: that would turn every style change into a
+    // transition and break the text measurements Mermaid makes.
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

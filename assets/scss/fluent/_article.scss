@@ -38,6 +38,24 @@
   font-size: 1.0625rem;
   line-height: 1.7;
 
+  > :first-child {
+    margin-top: 0;
+  }
+
+  // Diagrams are often wider than the text. They get the full page width on
+  // large screens and scroll sideways on small ones.
+  .mermaid {
+    --diagram-width: max(100%, min(81rem, 100vw - 3rem));
+    width: var(--diagram-width);
+    margin: 1.5rem calc(50% - var(--diagram-width) / 2);
+    overflow-x: auto;
+    text-align: center;
+
+    svg {
+      width: calc(max(100%, 60rem));
+    }
+  }
+
   h2 {
     margin-top: 2.5rem;
   }
@@ -135,8 +153,43 @@
   font-size: 1.125rem;
 }
 
-.archive-item {
+.search-result--title {
+  margin-bottom: 1.5rem;
+  color: var(--bs-secondary-color);
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+
+.article-list-item {
   display: flex;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--bs-border-color);
+
+  > div {
+    min-width: 0;
+  }
+
+  img {
+    border-radius: $border-radius;
+  }
+
+  h3 {
+    margin-bottom: .25rem;
+    font-size: 1.125rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--bs-secondary-color);
+  }
+}
+
+mark {
+  border-radius: $border-radius-sm;
+}
+
+.archive-item {  display: flex;
   align-items: center;
   gap: .875rem;
   margin-bottom: .75rem;

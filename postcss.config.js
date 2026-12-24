@@ -59,6 +59,8 @@ const purgecss = require("@fullhuman/postcss-purgecss")({
       "fas", "fab", "fa-adjust", "fa-sun", "fa-moon",
       "table", "table-bordered", "table-striped", "table-hover", "table-responsive",
       "text-start", "text-center", "text-end",
+      // Added by scripts, so Hugo never sees them.
+      "mermaid", "mark", "article-list-item",
     ],
     deep: [
       /^bs-/,

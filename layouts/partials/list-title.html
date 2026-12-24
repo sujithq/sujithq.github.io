@@ -1,0 +1,12 @@
+{{/*
+  Heading for a paginated list. The page number is only added after page 1.
+
+  Parameters:
+  - page: The list page
+  - number: The current page number
+*/}}
+{{ $title := .page.LinkTitle }}
+{{ if gt .number 1 }}
+  {{ $title = printf "%s: page %d" $title .number }}
+{{ end }}
+{{ return $title }}

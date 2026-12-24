@@ -2,7 +2,7 @@
 <div id="main" class="page page-legal container">
   <div class="row">
     <div class="col-lg m-0">
-      <article class="legal-article card border-primary mb-3">
+      <article class="article legal-article card border-primary mb-3">
         <header class="page-header card-header text-center">
           <h1 class="mb-0">{{ .Title }}</h1>
           {{ with .Params.description }}<p class="lead mb-0 mt-3">{{ . }}</p>{{ end }}
@@ -16,7 +16,7 @@
               </nav>
             {{ end }}
 
-            <div class="content">
+            <div class="content article-body">
               {{ .Content }}
             </div>
 

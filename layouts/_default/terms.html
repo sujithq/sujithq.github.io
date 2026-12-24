@@ -3,10 +3,10 @@
 {{ if or (eq .Type "update_categories") (eq .Type "timeframes") (eq .Type "update_tags") }}
 <div class="container">
   <div class="row">
-    <div class="col-lg mt-3">
+    <div class="col-lg">
       <div class="card border-primary mb-3">
     <div class="card-body">
-      <h1 class="card-title"><i class="fas fa-layer-group mx-1"></i>{{ .Title }}</h1>
+      <h1 class="card-title"><i class="fas fa-layer-group me-2"></i>{{ humanize .Title }}</h1>
       <div class="d-flex gap-1 flex-wrap">
         {{ range .Data.Terms.Alphabetical }}
           {{/* Count only updates2 items for this term */}}
@@ -25,10 +25,10 @@
 {{ else }}
 <div class="container">
   <div class="row">
-    <div class="col-lg mt-3">
+    <div class="col-lg">
       <div class="card border-primary mb-3">
     <div class="card-body">
-      <h1 class="card-title"><i class="fas fa-{{if eq .Type "tags" }}tags{{else if eq .Type "categories" }}folder{{else}}layer-group{{end}} mx-1"></i>{{ .Title }}</h1>
+      <h1 class="card-title"><i class="fas fa-{{if eq .Type "tags" }}tags{{else if eq .Type "categories" }}folder{{else}}layer-group{{end}} me-2"></i>{{ .Title }}</h1>
       <div class="d-flex gap-1 flex-wrap">
         {{ range .Data.Terms.Alphabetical }}
           {{/* Calculate correct count excluding unlisted posts */}}
