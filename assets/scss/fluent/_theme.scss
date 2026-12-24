@@ -127,6 +127,10 @@ pre[class*="language-"] {
   max-height: calc(100vh - 11rem);
 }
 
+.source-button i {
+  pointer-events: none;
+}
+
 @import "navigation";
 @import "home";
 @import "article";
