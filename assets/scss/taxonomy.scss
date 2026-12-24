@@ -2,8 +2,7 @@
 // 0) Your variables & feature flags (put BEFORE Bootstrap imports)
 // ------------------------------
 
-@import "xebia/variables";
-//@import "xebia/variables_ms";
+@import "fluent/variables";
 
 // F// ------------------------------
 // 3) Icons - Using Font Awesome (loads via Hugo templates)
@@ -72,7 +71,7 @@ $grid-breakpoints: (
 @import "node_modules/bootstrap/scss/grid";
 // @import "node_modules/bootstrap/scss/tables";
 @import "node_modules/bootstrap/scss/forms";
-// @import "node_modules/bootstrap/scss/buttons";
+@import "node_modules/bootstrap/scss/buttons";
 @import "node_modules/bootstrap/scss/transitions";
 @import "node_modules/bootstrap/scss/dropdown";
 @import "node_modules/bootstrap/scss/button-group";
@@ -165,11 +164,7 @@ $grid-breakpoints: (
 // ------------------------------
 // 2) Your theme & custom modules
 // ------------------------------
-@import "xebia/bootswatch";
-// @import "xebia/footer";
-@import "xebia/scrolltop";
-// @import "xebia/sharingButtons";
-// @import "xebia/timeline";
+@import "fluent/theme";
 @import "helpers";
 
 // Import mobile-friendly pagination component

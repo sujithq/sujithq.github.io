@@ -45,15 +45,15 @@ class Search {
     private form: HTMLFormElement;
     private input: HTMLInputElement;
     private list: HTMLDivElement;
-    private resultTitle: HTMLHeadElement;
-    private resultTitleTemplate: string;
+    private resultTitle: HTMLHeadingElement;
+    private hint: string;
 
-    constructor({ form, input, list, resultTitle, resultTitleTemplate }) {
+    constructor({ form, input, list, resultTitle }) {
         this.form = form;
         this.input = input;
         this.list = list;
         this.resultTitle = resultTitle;
-        this.resultTitleTemplate = resultTitleTemplate;
+        this.hint = resultTitle.innerText;
 
         /// Check if there's already value in the search input
         if (this.input.value.trim() !== '') {
@@ -173,7 +173,8 @@ class Search {
                 });
             }
 
-            if (titleMatches.length > 0) result.title = Search.processMatches(result.title, titleMatches, false);
+            /// Rendered as HTML, so the title is escaped with or without matches
+            result.title = Search.processMatches(result.title, titleMatches, false);
             if (contentMatches.length > 0) {
                 result.preview = Search.processMatches(result.content, contentMatches);
             }
@@ -193,8 +194,7 @@ class Search {
     }
 
     private async doSearch(keywords: string[]) {
-        const startTime = performance.now();
-
+        const query = keywords.join(' ');
         const results = await this.searchKeywords(keywords);
         this.clear();
 
@@ -202,13 +202,12 @@ class Search {
             this.list.append(Search.render(item));
         }
 
-        const endTime = performance.now();
-
-        this.resultTitle.innerText = this.generateResultTitle(results.length, ((endTime - startTime) / 1000).toPrecision(1));
+        this.resultTitle.innerText = Search.describeResults(results.length, query);
     }
 
-    private generateResultTitle(resultLen, time) {
-        return this.resultTitleTemplate.replace("#PAGES_COUNT", resultLen).replace("#TIME_SECONDS", time);
+    private static describeResults(count: number, query: string): string {
+        if (count === 0) return `No results for “${query}”.`;
+        return `${count} ${count === 1 ? 'result' : 'results'} for “${query}”`;
     }
 
     public async getData() {
@@ -252,7 +251,7 @@ class Search {
 
     private clear() {
         this.list.innerHTML = '';
-        this.resultTitle.innerText = '';
+        this.resultTitle.innerText = this.hint;
     }
 
     private bindQueryStringChange() {
@@ -293,53 +292,21 @@ class Search {
     }
 
     public static render(item: pageData) {
-        return <article>
-            <a href={item.permalink} title={`Read: ${item.title}`}>
-                <div class="card mb-3 border-0">
-                    <div class="row g-0">
-                        <div class="col-md-1">
-                            <h4 class="ms-3 mb-1">
-                              <span class="mx-1">
-                                {item.webpImage && item.fallbackImage ? (
-                                    <picture>
-                                      <source srcSet={item.webpImage} type="image/webp" />
-                                      <img
-                                        src={item.fallbackImage}
-                                        alt={item.title}
-                                        width="50"
-                                        height="50"
-                                        onError={(e) => {
-                                            // Hide the image if it fails to load
-                                            const target = e.target as HTMLElement;
-                                            const picture = target.closest('picture');
-                                            if (picture) {
-                                                picture.style.display = 'none';
-                                            }
-                                        }}
-                                      />
-                                    </picture>
-                                ) : null}
-                              </span>
-                              <span>{item.title}</span>
-                            </h4>
-                        </div>
-                        <div class="col-md-11">
-                            <div class="card-body d-flex flex-column justify-content-center h-100">
-                                <div dangerouslySetInnerHTML={{ __html: item.preview }}></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </a>
+        return <article class="article-list-item">
+            {item.webpImage && item.fallbackImage ? (
+                <picture>
+                    <source srcSet={item.webpImage} type="image/webp" />
+                    <img src={item.fallbackImage} alt="" width="50" height="50" />
+                </picture>
+            ) : null}
+            <div>
+                <h3><a href={item.permalink} dangerouslySetInnerHTML={{ __html: item.title }}></a></h3>
+                <p dangerouslySetInnerHTML={{ __html: item.preview }}></p>
+            </div>
         </article>;
     }
 }
 
-declare global {
-    interface Window {
-        searchResultTitleTemplate: string;
-    }
-}
 
 window.addEventListener('load', () => {
     setTimeout(function () {
@@ -352,8 +319,7 @@ window.addEventListener('load', () => {
             form: searchForm,
             input: searchInput,
             list: searchResultList,
-            resultTitle: searchResultTitle,
-            resultTitleTemplate: window.searchResultTitleTemplate
+            resultTitle: searchResultTitle
         });
     }, 0);
 })

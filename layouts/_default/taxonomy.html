@@ -16,7 +16,7 @@
 
     {{ partialCached "updates2-archive.html" (dict
       "pages" $p.Pages
-      "title" (printf "%s - %d" .Title $p.PageNumber)
+      "title" (partial "list-title.html" (dict "page" . "number" $p.PageNumber))
       "showIcon" false
     ) $p.Pages $p.PageNumber }}
 

@@ -27,7 +27,6 @@ Current summary:
 - `layouts/_default/search.html`
 - `layouts/partials/article-list.html`
 - `layouts/partials/favicons.html`
-- `layouts/partials/fonts.html`
 - `layouts/partials/gravatar/avatar-params.html`
 - `layouts/partials/gravatar/avatar-url.html`
 - `layouts/partials/header.html`

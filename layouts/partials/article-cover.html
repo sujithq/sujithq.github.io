@@ -1,0 +1,6 @@
+{{ $webp := .cover.Fill "1792x1024 webp" }}
+{{ $fallback := .cover.Fill "1792x1024" }}
+<picture>
+  <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
+  <img src="{{ $fallback.RelPermalink }}" alt="{{ .alt }}" class="img-fluid rounded mb-4" width="1792" height="1024">
+</picture>

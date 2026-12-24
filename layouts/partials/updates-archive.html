@@ -22,7 +22,7 @@
           {{ if $title }}
           <h1>
             {{ if $showIcon }}
-            <i class="fas fa-{{ $iconType }} mx-1"></i>
+            <i class="fas fa-{{ $iconType }} me-2"></i>
             {{ end }}
             {{ $title }}
           </h1>
@@ -32,10 +32,10 @@
               {{ $archives := $pages.GroupByDate "2006" }}
               {{ range $index, $item := $archives }}
                 {{ $KeyYear := .Key}}
-                <h2 class="mb-0" id="{{ $KeyYear }}">{{ .Key }} ({{ len $item.Pages }})</h2>
+                <h2 class="archive-year" id="{{ $KeyYear }}">{{ .Key }} ({{ len $item.Pages }})</h2>
                 {{ $pgs := $item.Pages.GroupByDate "January" }}
                 {{ range $idx, $it := $pgs }}
-                  <h3 id="{{ $KeyYear }}{{ .Key }}" class="ms-2 mb-0">{{ .Key }} ({{ len $it.Pages }})</h3>
+                  <h3 id="{{ $KeyYear }}{{ .Key }}" class="archive-month">{{ .Key }} ({{ len $it.Pages }})</h3>
                   {{ range $inx, $itm := ($it.Pages) }}
                     {{/* Derive cover image same way as detail.html: take last tag and map to assets/media/updates/<tag>.jpg */}}
                     {{ $lastTag := "" }}
@@ -43,8 +43,8 @@
                       {{ $lastTag = lower (index . (sub (len .) 1)) }}
                     {{ end }}
                     {{ $image := resources.Get (printf "media/updates/%s.jpg" $lastTag) }}
-                    <h4 class="ms-3 mb-1">
-                      <span class="mx-1">
+                    <h4 class="archive-item">
+                      <span>
                         {{ if $image }}
                         {{ $webp := $image.Fill "50x50 q100 Center webp" }}
                         {{ $fallback := $image.Fill "50x50 q100 Center" }}

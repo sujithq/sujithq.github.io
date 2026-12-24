@@ -13,7 +13,7 @@
   <figure class="{{ $class }}">
     <picture>
       <source type="image/webp" srcset="{{ $webp400.RelPermalink }} 400w, {{ $webp800.RelPermalink }} 800w, {{ $webp1600.RelPermalink }} 1600w" sizes="100vw">
-      <img src="{{ $fallback800.RelPermalink }}" srcset="{{ $fallback400.RelPermalink }} 400w, {{ $fallback800.RelPermalink }} 800w, {{ $fallback1600.RelPermalink }} 1600w" sizes="100vw" alt="{{ $alt }}" class="img-fluid" loading="lazy" />
+      <img src="{{ $fallback800.RelPermalink }}" srcset="{{ $fallback400.RelPermalink }} 400w, {{ $fallback800.RelPermalink }} 800w, {{ $fallback1600.RelPermalink }} 1600w" sizes="100vw" width="{{ $fallback1600.Width }}" height="{{ $fallback1600.Height }}" alt="{{ $alt }}" class="img-fluid" loading="lazy" />
     </picture>
     {{ with $caption }}
       <figcaption>{{ . }}</figcaption>

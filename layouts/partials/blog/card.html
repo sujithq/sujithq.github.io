@@ -1,0 +1,19 @@
+{{ $cover := .Resources.Get "cover.jpg" }}
+<article class="post-card">
+  {{ with $cover }}
+    {{ $webp := .Fill "800x400 webp" }}
+    {{ $fallback := .Fill "800x400" }}
+    <picture>
+      <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
+      <img src="{{ $fallback.RelPermalink }}" alt="" width="800" height="400" loading="lazy">
+    </picture>
+  {{ end }}
+  <div class="post-card-body">
+    <div class="post-card-meta">
+      {{ partial "newUpdate.html" (dict "page" .) }}
+      <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format site.Params.dateFormat }}</time>
+    </div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="post-card-summary">{{ .Params.description }}</p>
+  </div>
+</article>

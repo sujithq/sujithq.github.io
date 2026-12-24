@@ -77,37 +77,16 @@ buildFuture = false
     weight = 5
 
   [[menu.main]]
-    identifier = "legal"
-    name = "Legal"
-    weight = 6
-
-  [[menu.main]]
-    identifier = "legal-contact"
+    identifier = "contact"
     name = "Contact"
     url = "/contact/"
-    weight = 1
-    parent = "legal"
+    weight = 7
 
   [[menu.main]]
-    identifier = "legal-about"
+    identifier = "about"
     name = "About"
     url = "/about/"
-    weight = 2
-    parent = "legal"
-
-  [[menu.main]]
-    identifier = "legal-privacy"
-    name = "Privacy"
-    url = "/privacy/"
-    weight = 3
-    parent = "legal"
-
-  [[menu.main]]
-    identifier = "legal-cookies"
-    name = "Cookies"
-    url = "/cookies/"
-    weight = 4
-    parent = "legal"
+    weight = 6
 
   # Footer legal links
   [[menu.footer]]

@@ -1,0 +1,18 @@
+{{ $url := .Permalink }}
+{{ $title := .Title }}
+{{ $networks := slice
+  (dict "name" "LinkedIn" "icon" "fab fa-linkedin" "href" (printf "https://www.linkedin.com/sharing/share-offsite/?%s" (querify "url" $url)))
+  (dict "name" "X" "icon" "fab fa-x-twitter" "href" (printf "https://twitter.com/intent/tweet?%s" (querify "text" $title "url" $url)))
+  (dict "name" "Bluesky" "icon" "fa-brands fa-bluesky" "href" (printf "https://bsky.app/intent/compose?%s" (querify "text" (printf "%s %s" $title $url))))
+  (dict "name" "Facebook" "icon" "fab fa-facebook" "href" (printf "https://www.facebook.com/sharer/sharer.php?%s" (querify "u" $url)))
+  (dict "name" "Reddit" "icon" "fab fa-reddit" "href" (printf "https://www.reddit.com/submit?%s" (querify "title" $title "url" $url)))
+  (dict "name" "Hacker News" "icon" "fa-brands fa-square-hacker-news" "href" (printf "https://news.ycombinator.com/submitlink?%s" (querify "t" $title "u" $url)))
+  (dict "name" "WhatsApp" "icon" "fab fa-whatsapp" "href" (printf "https://wa.me/?%s" (querify "text" (printf "%s %s" $title $url))))
+}}
+<ul class="share-links" aria-label="Share this article">
+  {{ range $networks }}
+    <li><a href="{{ .href }}" target="_blank" rel="noopener" aria-label="Share on {{ .name }}" title="Share on {{ .name }}"><i class="{{ .icon }}" aria-hidden="true"></i></a></li>
+  {{ end }}
+  {{/* Mail clients show "+" literally, so spaces need percent-encoding. */}}
+  <li><a href="mailto:?{{ replace (querify "subject" $title "body" $url) "+" "%20" | safeURL }}" aria-label="Share by email" title="Share by email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+</ul>

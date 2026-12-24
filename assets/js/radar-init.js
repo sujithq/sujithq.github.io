@@ -16,7 +16,11 @@ document.addEventListener('DOMContentLoaded', function () {
       return response.json();
     })
     .then(function (data) {
+      var viewport = radar.parentElement;
+
       radar_visualization({
+        // Below this width the legend columns overlap, so smaller screens scroll instead.
+        width: Math.max(viewport.clientWidth, 1296),
         repo_url: 'https://github.com/sujithq/tech-radar',
         date: radarDate || '',
         height: 800,
@@ -26,15 +30,25 @@ document.addEventListener('DOMContentLoaded', function () {
           { name: 'Platforms' },
           { name: 'Languages & Frameworks' },
         ],
+        // Defined in radar.css so the chart follows the light and dark theme.
+        colors: {
+          background: 'transparent',
+          grid: 'var(--bs-border-color)',
+          inactive: 'var(--bs-secondary-color)',
+          blip_text: 'var(--radar-blip-text)',
+        },
         rings: [
-          { name: 'Authority field', color: '#7b2952' },
-          { name: 'Good knowledge', color: '#140126' },
-          { name: 'Some knowledge', color: '#0240a7' },
-          { name: 'No knowledge', color: '#bcc3cc' },
-          { name: 'No Interest', color: '#985a3e' },
+          { name: 'Authority field', color: 'var(--radar-authority-field)' },
+          { name: 'Good knowledge', color: 'var(--radar-good-knowledge)' },
+          { name: 'Some knowledge', color: 'var(--radar-some-knowledge)' },
+          { name: 'No knowledge', color: 'var(--radar-no-knowledge)' },
+          { name: 'No Interest', color: 'var(--radar-no-interest)' },
         ],
         entries: data.entries,
       });
+
+      // On small screens, start on the chart instead of the legend beside it.
+      viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
     })
     .catch(function (error) {
       console.error('Error loading radar.json:', error);

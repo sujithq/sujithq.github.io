@@ -1,0 +1,31 @@
+{{/*
+  Article header: back link, title, description, author, dates and share links.
+
+  Parameters:
+  - page: The page being rendered
+  - back: Path of the listing page the back link points to
+  - backLabel: Text of the back link
+*/}}
+{{ $page := .page }}
+{{ $dateFormat := site.Params.dateFormat }}
+{{ with site.GetPage .back }}
+  <a class="article-back" href="{{ .RelPermalink }}"><i class="fas fa-arrow-left me-2" aria-hidden="true"></i>{{ $.backLabel }}</a>
+{{ end }}
+<header class="article-header">
+  <h1>{{ $page.Title }}</h1>
+  {{ with $page.Params.description }}<p class="article-lead">{{ . }}</p>{{ end }}
+  <p class="article-meta">
+    {{ with $page.Params.author }}
+      {{ with site.GetPage (printf "authors/%s" .) }}
+        {{ $name := .Title }}
+        {{ with site.GetPage "resume" }}<span>By <a href="{{ .RelPermalink }}">{{ $name }}</a></span>{{ end }}
+      {{ end }}
+    {{ end }}
+    <span>Published <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date | time.Format $dateFormat }}</time></span>
+    {{ if gt ($page.Lastmod.Format "2006-01-02") ($page.Date.Format "2006-01-02") }}
+      <span>Updated <time datetime="{{ $page.Lastmod.Format "2006-01-02" }}">{{ $page.Lastmod | time.Format $dateFormat }}</time></span>
+    {{ end }}
+    <span>{{ $page.ReadingTime }} min read</span>
+  </p>
+  {{ partial "share.html" $page }}
+</header>

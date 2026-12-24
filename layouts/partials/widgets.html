@@ -1,12 +1,12 @@
 <div class="accordion" id="widgets">
-    {{ if site.Params.widgets.about.enabled}}
-        <div class="accordion-item rounded-top border border-primary">
+    {{ if and site.Params.widgets.about.enabled (not .hideAbout) }}
+        <div class="accordion-item rounded-top">
             <h2 class="accordion-header" id="About">
                 <button class="accordion-button rounded-top" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAbout" aria-expanded="true" aria-controls="collapseAbout">
                     About
                 </button>
             </h2>
-            <div id="collapseAbout" class="accordion-collapse collapsed collapsed show" aria-labelledby="About" data-bs-parent="#widgets">
+            <div id="collapseAbout" class="accordion-collapse collapse show" aria-labelledby="About" data-bs-parent="#widgets">
                 <div class="accordion-body p-3">
                     <div class="card border-0 m-0 p-0">
                         <div class="card-body p-0">
@@ -48,7 +48,7 @@
                                                                                             {{ partial "gravatar/avatar-params" (dict "Email" . "ClassName" "rounded-circle flex-shrink-0" "Size" "150" "Alt" $authorTitle) }}
                                                                                         {{ end }}
                                                                                         {{ with (site.GetPage "resume") }}
-                                                                                            <a href="{{ .RelPermalink }}"><h5>{{ $authorTitle }}</h5></a>
+                                                                                            <a href="{{ .RelPermalink }}">{{ $authorTitle }}</a>
                                                                                         {{ end }}
                                                                                         <div class="text-center">
                                                                                             {{- $startYear := int (or .Params.experience_start_year 2000) -}}
@@ -67,13 +67,13 @@
         </div>
     {{ end }}
     {{ if site.Params.widgets.recentPosts.enabled}}
-        <div class="accordion-item border border-primary">
+        <div class="accordion-item">
             <h2 class="accordion-header" id="RecentPosts">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRecentPosts" aria-expanded="true" aria-controls="collapseRecentPosts">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRecentPosts" aria-expanded="false" aria-controls="collapseRecentPosts">
                     Recent Posts
                 </button>
             </h2>
-            <div id="collapseRecentPosts" class="accordion-collapse collapsed collapse" aria-labelledby="RecentPosts" data-bs-parent="#widgets">
+            <div id="collapseRecentPosts" class="accordion-collapse collapse" aria-labelledby="RecentPosts" data-bs-parent="#widgets">
                 <div class="accordion-body p-0">
                     <div class="card border-0 m0 p-0">
                         <div class="card-body">
@@ -89,13 +89,13 @@
         </div>
     {{ end }}
     {{ if site.Params.widgets.taxonomy.enabled}}
-        <div class="accordion-item border border-primary">
+        <div class="accordion-item">
             <h2 class="accordion-header" id="Taxonomy">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTaxonomy" aria-expanded="true" aria-controls="collapseTaxonomy">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTaxonomy" aria-expanded="false" aria-controls="collapseTaxonomy">
                     Taxonomy
                 </button>
             </h2>
-            <div id="collapseTaxonomy" class="accordion-collapse collapsed collapse" aria-labelledby="Taxonomy" data-bs-parent="#widgets">
+            <div id="collapseTaxonomy" class="accordion-collapse collapse" aria-labelledby="Taxonomy" data-bs-parent="#widgets">
                 <div class="accordion-body p-0">
                     {{ range $taxName, $termsMap := .page.Site.Taxonomies }}
                         <div class="card border-0 m-0 p-0">
@@ -106,7 +106,7 @@
                                     {{ end }}</h4>
                                     {{ range $term, $pages := $termsMap }}
                                         {{ with site.GetPage (printf "/%s/%s" $taxName $term) }}
-                                            <a href="{{ .RelPermalink }}"><span class="badge rounded-pill bg-primary mx-1">{{ $term }} ({{ len $pages }})</span></a>
+                                            <a class="topic-pill" href="{{ .RelPermalink }}">{{ $term }} <span class="topic-count">{{ len $pages }}</span></a>
                                         {{ end }}
                                     {{ end }}
                                 </div>
@@ -118,18 +118,18 @@
         </div>
     {{ end }}
     {{ if site.Params.widgets.archives.enabled}}
-        <div class="accordion-item border border-primary">
+        <div class="accordion-item">
             {{- $limit := default 5 site.Params.widgets.archives.limit -}}
             {{- $postsPage := index (where site.Sections "Section" "posts") 0 -}}
             {{- if $postsPage -}}
                 {{ $pages := where (where site.RegularPages "Section" "posts") ".Params.unlisted" "!=" true }}
                 {{ $archives := $pages.GroupByDate "2006" }}
                 <h2 class="accordion-header" id="Archives">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArchives" aria-expanded="true" aria-controls="collapseArchives">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArchives" aria-expanded="false" aria-controls="collapseArchives">
                         Archives
                     </button>
                 </h2>
-                <div id="collapseArchives" class="accordion-collapse collapsed collapse" aria-labelledby="Archives" data-bs-parent="#widgets">
+                <div id="collapseArchives" class="accordion-collapse collapse" aria-labelledby="Archives" data-bs-parent="#widgets">
                     <div class="accordion-body p-3">
                         {{ range $index, $item := first $limit ($archives) }}
                             {{ $KeyYear := .Key}}
@@ -162,15 +162,15 @@
         </div>
     {{ end }}
     {{ if site.Params.widgets.subscribe.enabled}}
-        <div class="accordion-item border border-primary">
+        <div class="accordion-item">
             <h2 class="accordion-header " id="Subscribe">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSubscribe" aria-expanded="true" aria-controls="collapseSubscribe">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSubscribe" aria-expanded="false" aria-controls="collapseSubscribe">
                     Subscribe
                 </button>
             </h2>
-            <div id="collapseSubscribe" class="accordion-collapse collapsed collapse" aria-labelledby="Subscribe" data-bs-parent="#widgets">
+            <div id="collapseSubscribe" class="accordion-collapse collapse" aria-labelledby="Subscribe" data-bs-parent="#widgets">
                 <div class="accordion-body p-3">
-                    <a href="index.xml" title="Subscribe to our RSS feed">RSS Feed</a>
+                    <a href="/index.xml" title="Subscribe to our RSS feed">RSS Feed</a>
                 </div>
             </div>
         </div>
