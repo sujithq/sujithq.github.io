@@ -32,8 +32,7 @@
       <div class="d-flex gap-1 flex-wrap">
         {{ range .Data.Terms.Alphabetical }}
           {{/* Calculate correct count excluding unlisted posts */}}
-          {{ $termPages := where (where site.RegularPages "Section" "posts") ".Params.unlisted" "!=" true }}
-          {{ $termPages = where $termPages (printf ".Params.%s" $.Type) "intersect" (slice .Page.Title) }}
+          {{ $termPages := where (where .Page.Pages "Section" "posts") ".Params.unlisted" "!=" true }}
           {{ $correctCount := len $termPages }}
           {{ if gt $correctCount 0 }}
             <a class="topic-pill" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="topic-count">{{ $correctCount }}</span></a>

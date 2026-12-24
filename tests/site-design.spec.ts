@@ -35,6 +35,17 @@ test.describe('Site design', () => {
     await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark')
   })
 
+  test('Taxonomy - display names do not change archive counts', async ({ page }) => {
+    await page.goto('/tags/')
+    const term = page.getByRole('main').getByRole('link', { name: /^CI CD \d+$/ })
+    const count = Number(await term.locator('.topic-count').textContent())
+
+    await term.click()
+    await expect(page).toHaveURL(/\/tags\/ci-cd\/$/)
+    await expect(page.getByRole('main').getByRole('heading', { level: 4 })).toHaveCount(count)
+    await expect(page.getByRole('link', { name: '📘 Secure Azure CI/CD with Federated Credentials', exact: true })).toHaveCount(1)
+  })
+
   test('Navigation - opens from the mobile menu', async ({ page }) => {
     await page.setViewportSize(mobileViewport)
     await page.goto('/')
