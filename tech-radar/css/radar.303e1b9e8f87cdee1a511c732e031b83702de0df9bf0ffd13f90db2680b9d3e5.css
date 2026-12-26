@@ -1,0 +1,47 @@
+:root {
+  --radar-authority-field: #0f6cbd;
+  --radar-good-knowledge: #03787c;
+  --radar-some-knowledge: #8764b8;
+  --radar-no-knowledge: #707070;
+  --radar-no-interest: #bc4b09;
+  --radar-blip-text: #fff;
+}
+
+[data-bs-theme="dark"] {
+  --radar-authority-field: #7ab8f5;
+  --radar-good-knowledge: #58d3db;
+  --radar-some-knowledge: #c6b1de;
+  --radar-no-knowledge: #adadad;
+  --radar-no-interest: #faa06b;
+  --radar-blip-text: #1b1b1b;
+}
+
+.radar-viewport {
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+#radar {
+  display: block;
+  fill: var(--bs-body-color);
+}
+
+.authority-field {
+  color: var(--radar-authority-field);
+}
+
+.good-knowledge {
+  color: var(--radar-good-knowledge);
+}
+
+.some-knowledge {
+  color: var(--radar-some-knowledge);
+}
+
+.no-knowledge {
+  color: var(--radar-no-knowledge);
+}
+
+.no-interest {
+  color: var(--radar-no-interest);
+}
