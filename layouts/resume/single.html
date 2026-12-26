@@ -86,7 +86,13 @@
           <h3 class="center-text">Experiences</h3>
         </div>
         <div class="card-body">
-          <section class="page-section" id="about">
+          <section class="page-section experience-view" id="about" aria-label="Experiences">
+            <div class="experience-toggle text-center mb-4 d-print-none" hidden>
+              <div class="btn-group" role="group" aria-label="Experience view">
+                <button type="button" class="btn btn-outline-primary active" data-experience-view="timeline" aria-pressed="true">Timeline</button>
+                <button type="button" class="btn btn-outline-primary" data-experience-view="3d" aria-pressed="false">3D</button>
+              </div>
+            </div>
             <div class="container mt-0">
                 <!-- <div class="text-center">
                     <h2 class="section-heading text-uppercase">About</h2>
@@ -123,6 +129,11 @@
                     {{ end }}
                   {{ end }}
                 </ul>
+            </div>
+            <div class="experience-nav d-print-none" hidden>
+              <button type="button" class="btn btn-outline-primary" data-experience-step="-1"><i class="fas fa-chevron-left" aria-hidden="true"></i> Newer</button>
+              <p class="experience-status m-0" role="status"></p>
+              <button type="button" class="btn btn-outline-primary" data-experience-step="1">Older <i class="fas fa-chevron-right" aria-hidden="true"></i></button>
             </div>
         </section>
         </div>
@@ -196,4 +207,13 @@
   </div>
 </div>
 
+{{- with resources.Get "js/experience-3d.js" }}
+  {{- if eq hugo.Environment "development" }}
+    <script src="{{ .RelPermalink }}"></script>
+  {{- else }}
+    {{- with . | js.Build (dict "minify" true) | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end }}
+  {{- end }}
+{{- end }}
 {{ end }}
