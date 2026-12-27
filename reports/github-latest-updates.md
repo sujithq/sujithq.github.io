@@ -12,7 +12,7 @@ tags:
   - changelog
 ai_note: AI assisted summary generated from local JSONL feed data.
 summary: Deduplicated chronological list of GitHub-sourced feature updates.
-post_date: 2026-12-24
+post_date: 2026-12-26
 generated_by: scripts/generate-github-updates-report.js
 ---
 
@@ -1438,3 +1438,4 @@ completed deprecation is shown.
 | 2026-12-22 | [Secret scanning adds a detector for Confluent](https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/) | Update | Secret scanning now includes a detector for Confluent secrets, expanding the set of credentials it can identify. The changelog entry does not provide additional implementation details. |
 | 2026-12-23 | [Secret scanning adds CrowdStrike and GoDaddy detectors](https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/) | Update | GitHub Secret Scanning now detects additional secret formats for CrowdStrike and GoDaddy. The change expands detection coverage for these providers. |
 | 2026-12-24 | [Automations cron trigger and more in Copilot for JetBrains](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/) | Update | GitHub Copilot for JetBrains now supports inline chat handoff, additional automation scheduling options including cron triggers, and new ways to start remote sessions. The update also adds MCP elicitation support. |
+| 2026-12-26 | [Secret scanning adds Anthropic and Baseten detectors](https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/) | Update | GitHub Secret Scanning now detects Anthropic and Baseten secrets. The changelog post says this is an expansion of detection coverage. |
