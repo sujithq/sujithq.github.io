@@ -24,7 +24,9 @@
 
   .experience-sky {
     position: relative;
+    max-width: 60rem;
     height: 440px;
+    margin: 0 auto;
     overflow: hidden;
     border: 1px solid #315f8a;
     border-radius: var(--bs-border-radius-lg);

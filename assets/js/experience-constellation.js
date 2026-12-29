@@ -22,7 +22,7 @@
     const date = item.querySelector(".timeline-heading h5").textContent.trim();
     return {
       x: Math.sin(angle) * 210,
-      y: (index - (items.length - 1) / 2) * 52,
+      y: (index - (items.length - 1) / 2) * 36,
       z: Math.cos(angle) * 210,
       name: `${name}, ${date}`,
     };
@@ -66,7 +66,12 @@
       const rotatedY = y * cosX - rotatedZ * sinX;
       const depth = y * sinX + rotatedZ * cosX;
       const scale = 900 / (900 - depth);
-      return { x: 400 + rotatedX * scale, y: 220 + rotatedY * scale, depth, scale };
+      return {
+        x: Math.max(32, Math.min(768, 400 + rotatedX * scale)),
+        y: Math.max(32, Math.min(408, 220 + rotatedY * scale * 0.7)),
+        depth,
+        scale,
+      };
     });
 
     const coordinates = projected.map((point) => `${point.x},${point.y}`).join(" ");
