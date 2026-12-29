@@ -12,6 +12,10 @@
   text-align: center;
 }
 
+.experience-toggle .experience-unavailable {
+  display: none;
+}
+
 // Screen only, so a printed resume always shows the full timeline.
 @media screen {
   .experience-constellation-active .timeline {

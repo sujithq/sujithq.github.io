@@ -58,16 +58,16 @@
     const cosX = Math.cos(pitch);
     const sinX = Math.sin(pitch);
     const projected = points.map((point) => {
-      const x = point.x - camera.x * 0.45;
-      const y = point.y - camera.y * 0.45;
-      const z = point.z - camera.z * 0.45;
+      const x = point.x - camera.x;
+      const y = point.y - camera.y;
+      const z = point.z - camera.z;
       const rotatedX = x * cosY + z * sinY;
       const rotatedZ = z * cosY - x * sinY;
       const rotatedY = y * cosX - rotatedZ * sinX;
       const depth = y * sinX + rotatedZ * cosX;
-      const scale = 900 / (900 - depth);
+      const scale = 1500 / (1500 - depth);
       return {
-        x: Math.max(32, Math.min(768, 400 + rotatedX * scale)),
+        x: Math.max(32, Math.min(768, 400 + rotatedX * scale * 0.8)),
         y: Math.max(32, Math.min(408, 220 + rotatedY * scale * 0.7)),
         depth,
         scale,
@@ -146,4 +146,5 @@
 
   choose(0);
   toggle.hidden = false;
+  toggle.classList.remove("experience-unavailable");
 })();
