@@ -13,7 +13,7 @@ test.describe('Resume experiences', () => {
     const status = experiences.getByRole('status')
     const total = await cards.count()
     // Role locators still match inert content, so find the reachable panel explicitly.
-    const reachable = experiences.locator('.timeline-panel:not([inert])').getByRole('link')
+    const reachable = experiences.locator('.timeline .timeline-panel:not([inert])').getByRole('link')
     const position = (index: number) => new RegExp(`^${index} of ${total}, `)
 
     await expect(newer).toBeHidden()
@@ -59,7 +59,7 @@ test.describe('Resume experiences', () => {
 
   test('Timeline view - restores every experience', async ({ page }) => {
     const experiences = page.getByRole('region', { name: 'Experiences' })
-    const panels = experiences.locator('.timeline-panel:not([inert])')
+    const panels = experiences.locator('.timeline .timeline-panel:not([inert])')
     const total = await panels.count()
 
     await experiences.getByRole('button', { name: 'Stacked' }).click()
@@ -117,7 +117,7 @@ test.describe('Resume experiences', () => {
     await expect(scene).toBeHidden()
     await expect(experiences.getByRole('button', { name: 'Older' })).toBeVisible()
     await experiences.getByRole('button', { name: 'Timeline' }).click()
-    await expect(experiences.locator('.timeline-panel:not([inert])')).toHaveCount(await milestone.locator('option').count())
+    await expect(experiences.locator('.timeline .timeline-panel:not([inert])')).toHaveCount(await milestone.locator('option').count())
   })
 
   test('Constellation - supports mobile and reduced motion', async ({ page }) => {
