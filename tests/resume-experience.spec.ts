@@ -5,7 +5,7 @@ test.describe('Resume experiences', () => {
     await page.goto('/resume/')
   })
 
-  test('3D view - steps through the experiences', async ({ page }) => {
+  test('Stacked view - steps through the experiences', async ({ page }) => {
     const experiences = page.getByRole('region', { name: 'Experiences' })
     const cards = experiences.getByRole('listitem')
     const newer = experiences.getByRole('button', { name: 'Newer' })
@@ -20,8 +20,8 @@ test.describe('Resume experiences', () => {
     await expect(older).toBeHidden()
 
     await test.step('Switch to 3D', async () => {
-      await experiences.getByRole('button', { name: '3D' }).click()
-      await expect(experiences.getByRole('button', { name: '3D' })).toHaveAttribute('aria-pressed', 'true')
+      await experiences.getByRole('button', { name: 'Stacked' }).click()
+      await expect(experiences.getByRole('button', { name: 'Stacked' })).toHaveAttribute('aria-pressed', 'true')
       await expect(status).toHaveText(`1 of ${total}, Cloud Solution Architect AI + App Innovation, Microsoft`)
       await expect(newer).toBeDisabled()
       await expect(reachable).toHaveText(['Microsoft'])
@@ -48,9 +48,9 @@ test.describe('Resume experiences', () => {
     })
   })
 
-  test('3D view - selects a card behind the current one', async ({ page }) => {
+  test('Stacked view - selects a card behind the current one', async ({ page }) => {
     const experiences = page.getByRole('region', { name: 'Experiences' })
-    await experiences.getByRole('button', { name: '3D' }).click()
+    await experiences.getByRole('button', { name: 'Stacked' }).click()
 
     // Only the top edge of a card behind the current one is exposed.
     await experiences.locator('.timeline > li').nth(2).click({ position: { x: 200, y: 12 } })
@@ -62,7 +62,7 @@ test.describe('Resume experiences', () => {
     const panels = experiences.locator('.timeline-panel:not([inert])')
     const total = await panels.count()
 
-    await experiences.getByRole('button', { name: '3D' }).click()
+    await experiences.getByRole('button', { name: 'Stacked' }).click()
     await expect(panels).toHaveCount(1)
 
     await experiences.getByRole('button', { name: 'Timeline' }).click()
@@ -70,23 +70,69 @@ test.describe('Resume experiences', () => {
     await expect(experiences.getByRole('button', { name: 'Older' })).toBeHidden()
   })
 
-  test('3D view - fits a mobile viewport', async ({ page }) => {
+  test('Stacked view - fits a mobile viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.getByRole('button', { name: '3D' }).click()
+    await page.getByRole('button', { name: 'Stacked' }).click()
 
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
       .toBe(0)
   })
 
-  test('3D view - prints the full timeline', async ({ page }) => {
-    await page.getByRole('button', { name: '3D' }).click()
+  test('Stacked view - prints the full timeline', async ({ page }) => {
+    await page.getByRole('button', { name: 'Stacked' }).click()
     await page.emulateMedia({ media: 'print' })
 
     const experiences = page.getByRole('region', { name: 'Experiences' })
     await expect(experiences.getByRole('listitem').last()).toHaveCSS('transform', 'none')
-    await expect(experiences.getByRole('button', { name: '3D' })).toBeHidden()
+    await expect(experiences.getByRole('button', { name: 'Stacked' })).toBeHidden()
     await expect(experiences.getByRole('button', { name: 'Older' })).toBeHidden()
+  })
+
+  test('Constellation - explores roles and orbits in 3D', async ({ page }) => {
+    const experiences = page.getByRole('region', { name: 'Experiences' })
+    await experiences.getByRole('button', { name: 'Constellation' }).click()
+
+    const milestone = experiences.getByRole('combobox', { name: 'Explore a role' })
+    const scene = experiences.locator('.experience-sky')
+    const firstStar = scene.getByRole('button').first()
+    const path = scene.locator('.experience-path-line')
+    await expect(milestone).toHaveValue('0')
+    await expect(experiences.locator('.experience-detail')).toContainText('Microsoft')
+    await expect(firstStar).toHaveAttribute('aria-pressed', 'true')
+    await expect(path).toHaveAttribute('points', /,/)
+
+    const initialPath = await path.getAttribute('points')
+    await experiences.getByRole('button', { name: 'Orbit right' }).click()
+    await expect(path).not.toHaveAttribute('points', initialPath!)
+
+    await milestone.selectOption('1')
+    await expect(experiences.locator('.experience-detail')).toContainText('Xebia')
+    await expect(scene.getByRole('button').nth(1)).toHaveAttribute('aria-pressed', 'true')
+    await firstStar.click()
+    await expect(milestone).toHaveValue('0')
+    await expect(experiences.locator('.experience-detail')).toContainText('Microsoft')
+
+    await experiences.getByRole('button', { name: 'Stacked' }).click()
+    await expect(scene).toBeHidden()
+    await expect(experiences.getByRole('button', { name: 'Older' })).toBeVisible()
+    await experiences.getByRole('button', { name: 'Timeline' }).click()
+    await expect(experiences.locator('.timeline-panel:not([inert])')).toHaveCount(await milestone.locator('option').count())
+  })
+
+  test('Constellation - supports mobile and reduced motion', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const experiences = page.getByRole('region', { name: 'Experiences' })
+    await experiences.getByRole('button', { name: 'Constellation' }).click()
+    const milestone = experiences.getByRole('combobox', { name: 'Explore a role' })
+    await milestone.focus()
+    await milestone.selectOption('1')
+    await expect(experiences.locator('.experience-detail')).toContainText('Xebia')
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
+    await page.emulateMedia({ media: 'print' })
+    await expect(experiences.locator('.experience-sky')).toBeHidden()
+    await expect(experiences.locator('.timeline > li')).not.toHaveCount(0)
   })
 })
 

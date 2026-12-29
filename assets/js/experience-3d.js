@@ -54,6 +54,8 @@
   viewButtons.forEach((button) => {
     button.addEventListener("click", () => {
       view.classList.toggle("experience-3d", button.dataset.experienceView === "3d");
+      view.classList.toggle("experience-constellation-active", button.dataset.experienceView === "constellation");
+      view.dispatchEvent(new CustomEvent("experience-view-change", { detail: button.dataset.experienceView }));
       nav.hidden = !is3d();
       viewButtons.forEach((other) => {
         other.classList.toggle("active", other === button);
