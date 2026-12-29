@@ -94,6 +94,7 @@ test.describe('Resume experiences', () => {
     await experiences.getByRole('button', { name: 'Constellation' }).click()
 
     const milestone = experiences.getByRole('combobox', { name: 'Explore a role' })
+    const total = await milestone.locator('option').count()
     const scene = experiences.locator('.experience-sky')
     const firstStar = scene.getByRole('button').first()
     const path = scene.locator('.experience-path-line')
@@ -117,7 +118,7 @@ test.describe('Resume experiences', () => {
     await expect(scene).toBeHidden()
     await expect(experiences.getByRole('button', { name: 'Older' })).toBeVisible()
     await experiences.getByRole('button', { name: 'Timeline' }).click()
-    await expect(experiences.locator('.timeline .timeline-panel:not([inert])')).toHaveCount(await milestone.locator('option').count())
+    await expect(experiences.locator('.timeline .timeline-panel:not([inert])')).toHaveCount(total)
   })
 
   test('Constellation - supports mobile and reduced motion', async ({ page }) => {
