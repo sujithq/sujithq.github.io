@@ -1,0 +1,45 @@
+{
+  "edition_date": "2026-12-28",
+  "outcome": "packet",
+  "reporting_period": {
+    "timezone": "Europe/Paris",
+    "start_inclusive": "2026-12-21T00:00:00+01:00",
+    "end_exclusive": "2026-12-28T00:00:00+01:00"
+  },
+  "source_coverage": {
+    "required": ["github-changelog", "azure-updates", "microsoft-learn", "azure-devops-blog"],
+    "reached": ["github-changelog", "github-blog", "github-docs", "azure-updates", "azure-blog", "microsoft-learn", "azure-devops-blog", "vscode-updates"],
+    "failed": []
+  },
+  "sources": [
+    { "id": "claude", "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot", "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/", "publisher": "GitHub Changelog", "published": "2026-12-21", "accessed": "2026-12-28" },
+    { "id": "confluent", "title": "Secret scanning adds a detector for Confluent", "url": "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/", "publisher": "GitHub Changelog", "published": "2026-12-22", "accessed": "2026-12-28" },
+    { "id": "crowdstrike", "title": "Secret scanning adds CrowdStrike and GoDaddy detectors", "url": "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/", "publisher": "GitHub Changelog", "published": "2026-12-23", "accessed": "2026-12-28" },
+    { "id": "anthropic-secrets", "title": "Secret scanning adds Anthropic and Baseten detectors", "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/", "publisher": "GitHub Changelog", "published": "2026-12-26", "accessed": "2026-12-28" },
+    { "id": "ada-github", "title": "GPT-Ada is now in private preview for GitHub Copilot", "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/", "publisher": "GitHub Changelog", "published": "2026-12-21", "accessed": "2026-12-28" },
+    { "id": "ada-azure", "title": "GPT-Ada joins 6.3 Astra in Microsoft Foundry", "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/", "publisher": "Azure Blog", "published": "2026-12-21", "accessed": "2026-12-28" },
+    { "id": "monitoring", "title": "Public monitoring adds alerts for generic patterns", "url": "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/", "publisher": "GitHub Changelog", "published": "2026-12-22", "accessed": "2026-12-28" },
+    { "id": "sarif", "title": "Code scanning webhook for completed SARIF uploads", "url": "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/", "publisher": "GitHub Changelog", "published": "2026-12-21", "accessed": "2026-12-28" },
+    { "id": "git298", "title": "Highlights from Git 2.98", "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/", "publisher": "GitHub Blog", "published": "2026-12-21", "accessed": "2026-12-28" },
+    { "id": "jetbrains", "title": "Automations cron trigger and more in Copilot for JetBrains", "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/", "publisher": "GitHub Changelog", "published": "2026-12-24", "accessed": "2026-12-28" },
+    { "id": "mssql-python", "title": "Vector data type support in mssql-python", "url": "https://azure.microsoft.com/updates?id=583697", "publisher": "Azure Updates", "published": "2026-12-21", "accessed": "2026-12-28" },
+    { "id": "tedious", "title": "Vector data type support in tedious for Node.js", "url": "https://azure.microsoft.com/updates?id=583702", "publisher": "Azure Updates", "published": "2026-12-21", "accessed": "2026-12-28" }
+  ],
+  "claims": [
+    { "claim": "Claude Opus 5.6 and Sonnet 5.6 are generally available in Copilot with gradual rollout and plan-specific access.", "type": "verified", "source_ids": ["claude"] },
+    { "claim": "Opus 5.6 is off by default without ZDR, and prompts and outputs are then retained for safety classifiers and not used for training.", "type": "verified", "source_ids": ["claude"] },
+    { "claim": "Sonnet 5.6 follows default model enablement; both models are billed at provider list pricing.", "type": "verified", "source_ids": ["claude"] },
+    { "claim": "GitHub reports early-testing improvements over the 5.5 models.", "type": "verified", "source_ids": ["claude"] },
+    { "claim": "Administrators should decide explicitly on each model, review retention and evaluate cost before rollout.", "type": "recommendation", "source_ids": ["claude"] },
+    { "claim": "Secret scanning added detectors and expanded push protection defaults, with Secret Protection needed for private and internal organisation repositories.", "type": "verified", "source_ids": ["confluent", "crowdstrike", "anthropic-secrets"] },
+    { "claim": "Teams should communicate new push blocks and confirm the bypass process.", "type": "recommendation", "source_ids": ["confluent", "crowdstrike", "anthropic-secrets"] },
+    { "claim": "GPT-Ada is in private preview in Copilot and Foundry, with Global and Data Zone Standard deployments in Foundry.", "type": "verified", "source_ids": ["ada-github", "ada-azure"] },
+    { "claim": "Apply for GPT-Ada only with a defined problem and after checking data zone needs.", "type": "recommendation", "source_ids": ["ada-azure"] },
+    { "claim": "Public monitoring now shows generic secret alerts for eligible GitHub Enterprise Cloud customers.", "type": "verified", "source_ids": ["monitoring"] },
+    { "claim": "The code_scanning_analysis completed webhook is in public preview.", "type": "verified", "source_ids": ["sarif"] },
+    { "claim": "Git 3.0 is planned to default new repositories to SHA-256 and reftable, with timing not fixed.", "type": "verified", "source_ids": ["git298"] },
+    { "claim": "Copilot for JetBrains added preview cron automations and made assisted approvals generally available.", "type": "verified", "source_ids": ["jetbrains"] },
+    { "claim": "Vector data type support is generally available in mssql-python and tedious.", "type": "verified", "source_ids": ["mssql-python", "tedious"] },
+    { "claim": "Plan triage capacity, trial the webhook, test Git tooling, review remote access and consider native vector types.", "type": "recommendation", "source_ids": ["monitoring", "sarif", "git298", "jetbrains", "mssql-python", "tedious"] }
+  ]
+}
