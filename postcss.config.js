@@ -44,7 +44,7 @@ const purgecss = require("@fullhuman/postcss-purgecss")({
     standard: [
       "active", "show", "fade", "collapse", "collapsing", "modal-backdrop",
       "dark", "light", "auto",
-      /^ubb-/, "is-idle", "is-pass", "is-warn", "is-block",
+      /^ubb-/, /^experience-/, "is-idle", "is-pass", "is-warn", "is-block",
       "dropdown-item-dark", "dropdown-item-light",
       "bs-theme", "data-bs-theme",
       "color-mode-toggler", "color-mode-toggle",
